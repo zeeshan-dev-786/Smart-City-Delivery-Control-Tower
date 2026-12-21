@@ -1,0 +1,831 @@
+{
+  "stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)",
+  "instance_id": "0c94ebfd",
+  "adversary": "interceptor",
+  "adversary_depth": 4,
+  "rival_move_period": 2,
+  "max_steps": 150,
+  "weight_tuning": [
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 5,
+      "losses": 11,
+      "avg_deliveries": 3.4
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 5.0
+      },
+      "n_games": 20,
+      "wins": 4,
+      "losses": 10,
+      "avg_deliveries": 3.35
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 60.0
+      },
+      "n_games": 20,
+      "wins": 4,
+      "losses": 12,
+      "avg_deliveries": 3.25
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 5.0
+      },
+      "n_games": 20,
+      "wins": 4,
+      "losses": 10,
+      "avg_deliveries": 3.0
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 3,
+      "losses": 11,
+      "avg_deliveries": 3.2
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 60.0
+      },
+      "n_games": 20,
+      "wins": 3,
+      "losses": 12,
+      "avg_deliveries": 3.1
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 5.0
+      },
+      "n_games": 20,
+      "wins": 3,
+      "losses": 10,
+      "avg_deliveries": 3.0
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 5.0
+      },
+      "n_games": 20,
+      "wins": 3,
+      "losses": 13,
+      "avg_deliveries": 3.0
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 3,
+      "losses": 10,
+      "avg_deliveries": 2.75
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 2,
+      "losses": 14,
+      "avg_deliveries": 3.15
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 5.0
+      },
+      "n_games": 20,
+      "wins": 2,
+      "losses": 10,
+      "avg_deliveries": 3.1
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 5.0
+      },
+      "n_games": 20,
+      "wins": 2,
+      "losses": 14,
+      "avg_deliveries": 3.0
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 2,
+      "losses": 13,
+      "avg_deliveries": 2.95
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 60.0
+      },
+      "n_games": 20,
+      "wins": 2,
+      "losses": 13,
+      "avg_deliveries": 2.9
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 2,
+      "losses": 14,
+      "avg_deliveries": 2.9
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 5.0
+      },
+      "n_games": 20,
+      "wins": 2,
+      "losses": 13,
+      "avg_deliveries": 2.85
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 60.0
+      },
+      "n_games": 20,
+      "wins": 2,
+      "losses": 10,
+      "avg_deliveries": 2.6
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 60.0
+      },
+      "n_games": 20,
+      "wins": 1,
+      "losses": 14,
+      "avg_deliveries": 2.95
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 1,
+      "losses": 13,
+      "avg_deliveries": 2.9
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 60.0
+      },
+      "n_games": 20,
+      "wins": 1,
+      "losses": 15,
+      "avg_deliveries": 2.9
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 1,
+      "losses": 12,
+      "avg_deliveries": 2.75
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 60.0
+      },
+      "n_games": 20,
+      "wins": 1,
+      "losses": 11,
+      "avg_deliveries": 2.7
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 5.0
+      },
+      "n_games": 20,
+      "wins": 1,
+      "losses": 10,
+      "avg_deliveries": 2.65
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 1,
+      "losses": 11,
+      "avg_deliveries": 2.65
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 60.0
+      },
+      "n_games": 20,
+      "wins": 0,
+      "losses": 16,
+      "avg_deliveries": 2.65
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 5.0
+      },
+      "n_games": 20,
+      "wins": 0,
+      "losses": 11,
+      "avg_deliveries": 2.45
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 60.0
+      },
+      "n_games": 20,
+      "wins": 0,
+      "losses": 15,
+      "avg_deliveries": 2.45
+    }
+  ],
+  "best_weights": {
+    "w_progress": 250.0,
+    "w_stop_dist": 60.0,
+    "w_rival_dist": 45.0,
+    "w_mobility": 20.0,
+    "w_terrain": 15.0,
+    "w_rival_goal": 20.0
+  },
+  "depth_pruning_comparison": [
+    {
+      "depth": 2,
+      "n_positions": 60,
+      "minimax_nodes": 11.7,
+      "alpha_beta_nodes": 9.5,
+      "alpha_beta_unordered_nodes": 10.3,
+      "saved_pct": 18.54,
+      "saved_unordered_pct": 11.7,
+      "positions_where_ordering_was_worse": 7
+    },
+    {
+      "depth": 3,
+      "n_positions": 60,
+      "minimax_nodes": 36.8,
+      "alpha_beta_nodes": 22.3,
+      "alpha_beta_unordered_nodes": 28.3,
+      "saved_pct": 39.4,
+      "saved_unordered_pct": 23.01,
+      "positions_where_ordering_was_worse": 4
+    },
+    {
+      "depth": 4,
+      "n_positions": 60,
+      "minimax_nodes": 118.3,
+      "alpha_beta_nodes": 57.5,
+      "alpha_beta_unordered_nodes": 85.5,
+      "saved_pct": 51.37,
+      "saved_unordered_pct": 27.74,
+      "positions_where_ordering_was_worse": 2
+    }
+  ],
+  "games_summary": {
+    "n_games": 30,
+    "wins": 10,
+    "draws": 9,
+    "losses": 11,
+    "win_rate": 0.3333,
+    "win_ci_95": [
+      0.1923,
+      0.5122
+    ],
+    "draw_rate": 0.3,
+    "draw_ci_95": [
+      0.1666,
+      0.4788
+    ],
+    "loss_rate": 0.3667,
+    "loss_ci_95": [
+      0.2187,
+      0.5449
+    ],
+    "deliveries": {
+      "n": 30,
+      "mean": 3.8,
+      "ci_low": 3.139,
+      "ci_high": 4.461,
+      "margin": 0.661
+    },
+    "steps": {
+      "n": 30,
+      "mean": 96.5,
+      "ci_low": 78.353,
+      "ci_high": 114.647,
+      "margin": 18.147
+    }
+  },
+  "slip_analysis": {
+    "replans_per_game_by_cause": {
+      "slip": {
+        "n": 30,
+        "mean": 26.667,
+        "ci_low": 20.959,
+        "ci_high": 32.375,
+        "margin": 5.708
+      },
+      "wind": {
+        "n": 30,
+        "mean": 8.667,
+        "ci_low": 6.625,
+        "ci_high": 10.708,
+        "margin": 2.041
+      },
+      "closure": {
+        "n": 30,
+        "mean": 0.767,
+        "ci_low": 0.417,
+        "ci_high": 1.116,
+        "margin": 0.349
+      },
+      "rival": {
+        "n": 30,
+        "mean": 7.167,
+        "ci_low": 4.552,
+        "ci_high": 9.782,
+        "margin": 2.615
+      }
+    },
+    "replans_per_game_total": {
+      "n": 30,
+      "mean": 43.267,
+      "ci_low": 34.028,
+      "ci_high": 52.506,
+      "margin": 9.239
+    },
+    "total_slips": 805,
+    "slips_that_ended_the_game": 5,
+    "slip_replans_by_planner": 567,
+    "slip_replans_by_game_search": 233,
+    "total_wind_drifts": 350,
+    "extra_cost_per_slip": {
+      "n": 811,
+      "mean": 7.257,
+      "ci_low": 6.947,
+      "ci_high": 7.566,
+      "margin": 0.309
+    },
+    "rival_free_pairs_completed": 30,
+    "rival_free_cost_with_slip_and_wind": {
+      "n": 30,
+      "mean": 404.35,
+      "ci_low": 369.068,
+      "ci_high": 439.632,
+      "margin": 35.282
+    },
+    "rival_free_cost_deterministic": {
+      "n": 30,
+      "mean": 164.233,
+      "ci_low": 163.98,
+      "ci_high": 164.487,
+      "margin": 0.254
+    },
+    "rival_free_extra_cost": {
+      "n": 30,
+      "mean": 240.117,
+      "ci_low": 204.796,
+      "ci_high": 275.437,
+      "margin": 35.32
+    },
+    "deterministic_assumption": {
+      "moves_chosen_by_alpha_beta": 983,
+      "moves_that_landed_elsewhere": 354,
+      "misprediction_rate": 0.3601,
+      "losses_total": 11,
+      "losses_on_a_step_with_slip_or_wind": 9,
+      "games_if_moves_were_deterministic": {
+        "n_games": 30,
+        "wins": 19,
+        "draws": 11,
+        "losses": 0,
+        "win_rate": 0.6333,
+        "win_ci_95": [
+          0.4551,
+          0.7813
+        ],
+        "draw_rate": 0.3667,
+        "draw_ci_95": [
+          0.2187,
+          0.5449
+        ],
+        "loss_rate": 0.0,
+        "loss_ci_95": [
+          0.0,
+          0.1135
+        ],
+        "deliveries": {
+          "n": 30,
+          "mean": 4.9,
+          "ci_low": 4.351,
+          "ci_high": 5.449,
+          "margin": 0.549
+        },
+        "steps": {
+          "n": 30,
+          "mean": 87.267,
+          "ci_low": 68.988,
+          "ci_high": 105.546,
+          "margin": 18.279
+        }
+      }
+    }
+  },
+  "slip_sensitivity": [
+    {
+      "slip_probability": 0.0,
+      "n_games": 30,
+      "wins": 19,
+      "draws": 10,
+      "losses": 1,
+      "win_rate": 0.6333,
+      "win_ci_95": [
+        0.4551,
+        0.7813
+      ],
+      "draw_rate": 0.3333,
+      "draw_ci_95": [
+        0.1923,
+        0.5122
+      ],
+      "loss_rate": 0.0333,
+      "loss_ci_95": [
+        0.0059,
+        0.1667
+      ],
+      "deliveries": {
+        "n": 30,
+        "mean": 4.933,
+        "ci_low": 4.397,
+        "ci_high": 5.47,
+        "margin": 0.537
+      },
+      "steps": {
+        "n": 30,
+        "mean": 92.133,
+        "ci_low": 76.021,
+        "ci_high": 108.246,
+        "margin": 16.113
+      }
+    },
+    {
+      "slip_probability": 0.15,
+      "n_games": 30,
+      "wins": 14,
+      "draws": 10,
+      "losses": 6,
+      "win_rate": 0.4667,
+      "win_ci_95": [
+        0.3023,
+        0.6386
+      ],
+      "draw_rate": 0.3333,
+      "draw_ci_95": [
+        0.1923,
+        0.5122
+      ],
+      "loss_rate": 0.2,
+      "loss_ci_95": [
+        0.095,
+        0.3731
+      ],
+      "deliveries": {
+        "n": 30,
+        "mean": 4.267,
+        "ci_low": 3.595,
+        "ci_high": 4.938,
+        "margin": 0.672
+      },
+      "steps": {
+        "n": 30,
+        "mean": 94.5,
+        "ci_low": 76.533,
+        "ci_high": 112.467,
+        "margin": 17.967
+      }
+    },
+    {
+      "slip_probability": 0.29,
+      "n_games": 30,
+      "wins": 10,
+      "draws": 9,
+      "losses": 11,
+      "win_rate": 0.3333,
+      "win_ci_95": [
+        0.1923,
+        0.5122
+      ],
+      "draw_rate": 0.3,
+      "draw_ci_95": [
+        0.1666,
+        0.4788
+      ],
+      "loss_rate": 0.3667,
+      "loss_ci_95": [
+        0.2187,
+        0.5449
+      ],
+      "deliveries": {
+        "n": 30,
+        "mean": 3.8,
+        "ci_low": 3.139,
+        "ci_high": 4.461,
+        "margin": 0.661
+      },
+      "steps": {
+        "n": 30,
+        "mean": 96.5,
+        "ci_low": 78.353,
+        "ci_high": 114.647,
+        "margin": 18.147
+      }
+    },
+    {
+      "slip_probability": 0.5,
+      "n_games": 30,
+      "wins": 1,
+      "draws": 11,
+      "losses": 18,
+      "win_rate": 0.0333,
+      "win_ci_95": [
+        0.0059,
+        0.1667
+      ],
+      "draw_rate": 0.3667,
+      "draw_ci_95": [
+        0.2187,
+        0.5449
+      ],
+      "loss_rate": 0.6,
+      "loss_ci_95": [
+        0.4232,
+        0.7541
+      ],
+      "deliveries": {
+        "n": 30,
+        "mean": 2.233,
+        "ci_low": 1.777,
+        "ci_high": 2.69,
+        "margin": 0.457
+      },
+      "steps": {
+        "n": 30,
+        "mean": 85.533,
+        "ci_low": 64.097,
+        "ci_high": 106.969,
+        "margin": 21.436
+      }
+    }
+  ],
+  "rival_type_comparison": {
+    "chaser": {
+      "n_games": 30,
+      "wins": 9,
+      "draws": 9,
+      "losses": 12,
+      "win_rate": 0.3,
+      "win_ci_95": [
+        0.1666,
+        0.4788
+      ],
+      "draw_rate": 0.3,
+      "draw_ci_95": [
+        0.1666,
+        0.4788
+      ],
+      "loss_rate": 0.4,
+      "loss_ci_95": [
+        0.2459,
+        0.5768
+      ],
+      "deliveries": {
+        "n": 30,
+        "mean": 3.633,
+        "ci_low": 3.009,
+        "ci_high": 4.257,
+        "margin": 0.624
+      },
+      "steps": {
+        "n": 30,
+        "mean": 90.533,
+        "ci_low": 72.726,
+        "ci_high": 108.341,
+        "margin": 17.807
+      }
+    },
+    "blocker": {
+      "n_games": 30,
+      "wins": 9,
+      "draws": 8,
+      "losses": 13,
+      "win_rate": 0.3,
+      "win_ci_95": [
+        0.1666,
+        0.4788
+      ],
+      "draw_rate": 0.2667,
+      "draw_ci_95": [
+        0.1418,
+        0.4445
+      ],
+      "loss_rate": 0.4333,
+      "loss_ci_95": [
+        0.2738,
+        0.608
+      ],
+      "deliveries": {
+        "n": 30,
+        "mean": 3.633,
+        "ci_low": 2.987,
+        "ci_high": 4.28,
+        "margin": 0.647
+      },
+      "steps": {
+        "n": 30,
+        "mean": 92.7,
+        "ci_low": 74.812,
+        "ci_high": 110.588,
+        "margin": 17.888
+      }
+    },
+    "interceptor": {
+      "n_games": 30,
+      "wins": 10,
+      "draws": 9,
+      "losses": 11,
+      "win_rate": 0.3333,
+      "win_ci_95": [
+        0.1923,
+        0.5122
+      ],
+      "draw_rate": 0.3,
+      "draw_ci_95": [
+        0.1666,
+        0.4788
+      ],
+      "loss_rate": 0.3667,
+      "loss_ci_95": [
+        0.2187,
+        0.5449
+      ],
+      "deliveries": {
+        "n": 30,
+        "mean": 3.8,
+        "ci_low": 3.139,
+        "ci_high": 4.461,
+        "margin": 0.661
+      },
+      "steps": {
+        "n": 30,
+        "mean": 96.5,
+        "ci_low": 78.353,
+        "ci_high": 114.647,
+        "margin": 18.147
+      }
+    }
+  }
+}

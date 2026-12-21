@@ -1,0 +1,313 @@
+{
+  "stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)",
+  "instance_id": "0c94ebfd",
+  "scenario_seed": 1460052,
+  "n_scenarios": 30,
+  "n_stops_per_scenario": 4,
+  "configurations": {
+    "BFS": {
+      "n_solved": 30,
+      "cost": {
+        "n": 30,
+        "mean": 272.558,
+        "ci_low": 251.66,
+        "ci_high": 293.457,
+        "margin": 20.899
+      },
+      "gap_to_optimal_pct": {
+        "n": 30,
+        "mean": 14.425,
+        "ci_low": 11.926,
+        "ci_high": 16.924,
+        "margin": 2.499
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 4400.133,
+        "ci_low": 3905.865,
+        "ci_high": 4894.401,
+        "margin": 494.268
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 186.664,
+        "ci_low": 161.724,
+        "ci_high": 211.603,
+        "margin": 24.94
+      },
+      "peak_memory_kb": {
+        "n": 30,
+        "mean": 837.345,
+        "ci_low": 713.991,
+        "ci_high": 960.699,
+        "margin": 123.354
+      }
+    },
+    "UCS": {
+      "n_solved": 30,
+      "cost": {
+        "n": 30,
+        "mean": 237.633,
+        "ci_low": 221.185,
+        "ci_high": 254.082,
+        "margin": 16.448
+      },
+      "gap_to_optimal_pct": {
+        "n": 30,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "margin": 0.0
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 4529.233,
+        "ci_low": 4056.714,
+        "ci_high": 5001.752,
+        "margin": 472.519
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 205.597,
+        "ci_low": 181.313,
+        "ci_high": 229.881,
+        "margin": 24.284
+      },
+      "peak_memory_kb": {
+        "n": 30,
+        "mean": 1473.316,
+        "ci_low": 1252.628,
+        "ci_high": 1694.005,
+        "margin": 220.688
+      }
+    },
+    "Greedy twist_mst": {
+      "n_solved": 30,
+      "cost": {
+        "n": 30,
+        "mean": 275.882,
+        "ci_low": 253.647,
+        "ci_high": 298.116,
+        "margin": 22.235
+      },
+      "gap_to_optimal_pct": {
+        "n": 30,
+        "mean": 15.825,
+        "ci_low": 11.868,
+        "ci_high": 19.782,
+        "margin": 3.957
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 108.533,
+        "ci_low": 78.489,
+        "ci_high": 138.578,
+        "margin": 30.044
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 61.174,
+        "ci_low": 50.11,
+        "ci_high": 72.238,
+        "margin": 11.064
+      },
+      "peak_memory_kb": {
+        "n": 30,
+        "mean": 164.26,
+        "ci_low": 158.266,
+        "ci_high": 170.255,
+        "margin": 5.994
+      }
+    },
+    "A* manhattan_min": {
+      "n_solved": 30,
+      "cost": {
+        "n": 30,
+        "mean": 237.633,
+        "ci_low": 221.185,
+        "ci_high": 254.082,
+        "margin": 16.448
+      },
+      "gap_to_optimal_pct": {
+        "n": 30,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "margin": 0.0
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 3617.5,
+        "ci_low": 3162.599,
+        "ci_high": 4072.401,
+        "margin": 454.901
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 282.444,
+        "ci_low": 237.278,
+        "ci_high": 327.61,
+        "margin": 45.166
+      },
+      "peak_memory_kb": {
+        "n": 30,
+        "mean": 1133.335,
+        "ci_low": 936.988,
+        "ci_high": 1329.682,
+        "margin": 196.347
+      }
+    },
+    "A* farthest_stop": {
+      "n_solved": 30,
+      "cost": {
+        "n": 30,
+        "mean": 237.633,
+        "ci_low": 221.185,
+        "ci_high": 254.082,
+        "margin": 16.448
+      },
+      "gap_to_optimal_pct": {
+        "n": 30,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "margin": 0.0
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 3006.5,
+        "ci_low": 2554.946,
+        "ci_high": 3458.054,
+        "margin": 451.554
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 234.468,
+        "ci_low": 188.032,
+        "ci_high": 280.904,
+        "margin": 46.436
+      },
+      "peak_memory_kb": {
+        "n": 30,
+        "mean": 837.745,
+        "ci_low": 710.747,
+        "ci_high": 964.742,
+        "margin": 126.998
+      }
+    },
+    "A* manhattan_mst": {
+      "n_solved": 30,
+      "cost": {
+        "n": 30,
+        "mean": 237.633,
+        "ci_low": 221.185,
+        "ci_high": 254.082,
+        "margin": 16.448
+      },
+      "gap_to_optimal_pct": {
+        "n": 30,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "margin": 0.0
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 2343.867,
+        "ci_low": 1943.875,
+        "ci_high": 2743.858,
+        "margin": 399.992
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 236.916,
+        "ci_low": 194.003,
+        "ci_high": 279.828,
+        "margin": 42.912
+      },
+      "peak_memory_kb": {
+        "n": 30,
+        "mean": 646.756,
+        "ci_low": 518.676,
+        "ci_high": 774.836,
+        "margin": 128.08
+      }
+    },
+    "A* twist_mst": {
+      "n_solved": 30,
+      "cost": {
+        "n": 30,
+        "mean": 237.633,
+        "ci_low": 221.185,
+        "ci_high": 254.082,
+        "margin": 16.448
+      },
+      "gap_to_optimal_pct": {
+        "n": 30,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "margin": 0.0
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 237.433,
+        "ci_low": 164.133,
+        "ci_high": 310.733,
+        "margin": 73.3
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 151.037,
+        "ci_low": 118.919,
+        "ci_high": 183.156,
+        "margin": 32.119
+      },
+      "peak_memory_kb": {
+        "n": 30,
+        "mean": 226.993,
+        "ci_low": 202.734,
+        "ci_high": 251.253,
+        "margin": 24.259
+      }
+    },
+    "A* weighted_twist_mst": {
+      "n_solved": 30,
+      "cost": {
+        "n": 30,
+        "mean": 247.008,
+        "ci_low": 229.306,
+        "ci_high": 264.711,
+        "margin": 17.703
+      },
+      "gap_to_optimal_pct": {
+        "n": 30,
+        "mean": 3.918,
+        "ci_low": 1.891,
+        "ci_high": 5.944,
+        "margin": 2.026
+      },
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 118.467,
+        "ci_low": 87.487,
+        "ci_high": 149.447,
+        "margin": 30.98
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 80.7,
+        "ci_low": 68.143,
+        "ci_high": 93.256,
+        "margin": 12.557
+      },
+      "peak_memory_kb": {
+        "n": 30,
+        "mean": 185.427,
+        "ci_low": 173.94,
+        "ci_high": 196.914,
+        "margin": 11.487
+      }
+    }
+  }
+}

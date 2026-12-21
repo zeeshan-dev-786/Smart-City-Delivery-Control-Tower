@@ -1,0 +1,11 @@
+{
+  "stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)",
+  "weights": {
+    "w_progress": 250.0,
+    "w_stop_dist": 60.0,
+    "w_rival_dist": 45.0,
+    "w_mobility": 20.0,
+    "w_terrain": 15.0,
+    "w_rival_goal": 20.0
+  }
+}

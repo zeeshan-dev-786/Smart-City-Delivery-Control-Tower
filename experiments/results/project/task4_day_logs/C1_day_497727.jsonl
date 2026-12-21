@@ -1,0 +1,10 @@
+{"stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)", "config": "C1", "seed": 497727}
+{"t": 322.0, "slot": 1, "event": "interception", "van": 4, "cell": [5, 13]}
+{"t": 800.0, "slot": 3, "event": "road_closure", "corridor": 0, "cells": [[10, 19], [4, 18], [6, 19], [7, 19], [8, 19], [2, 11]]}
+{"t": 908.0, "slot": 3, "event": "interception", "van": 4, "cell": [6, 15]}
+{"t": 1288.0, "slot": 4, "event": "interception", "van": 3, "cell": [11, 15]}
+{"t": 1600.0, "slot": 5, "event": "depot_outage", "slots": [5, 6]}
+{"t": 2400.0, "slot": 7, "event": "rival_swarm", "moves_per_tick": 4}
+{"t": 3458.0, "slot": 9, "event": "interception", "van": 3, "cell": [17, 14]}
+{"t": 3686.0, "slot": 10, "event": "interception", "van": 3, "cell": [12, 19]}
+{"summary": {"on_time_rate": 0.2083, "total_cost": 17386.5, "interceptions": 5, "missed": 17, "mean_lateness": 949.1}}

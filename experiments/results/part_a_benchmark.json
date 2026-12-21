@@ -1,0 +1,12 @@
+{
+  "stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)",
+  "instance_id": "0c94ebfd",
+  "grid_size": 26,
+  "iterations": 1000,
+  "python_avg_ms": 1.129848,
+  "numpy_avg_ms": 0.099312,
+  "speedup": 11.38,
+  "platform": "Windows-11-10.0.22621-SP0",
+  "python_version": "3.14.0",
+  "numpy_version": "2.3.5"
+}

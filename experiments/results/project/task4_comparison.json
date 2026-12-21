@@ -1,0 +1,2678 @@
+{
+  "stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)",
+  "settings": {
+    "fleet_size": 4,
+    "vehicle_capacity": 5,
+    "vehicle_capabilities": [
+      [
+        "standard",
+        "cold_chain"
+      ],
+      [
+        "standard",
+        "cold_chain",
+        "fragile"
+      ],
+      [
+        "standard",
+        "fragile"
+      ],
+      [
+        "standard",
+        "cold_chain",
+        "fragile"
+      ]
+    ],
+    "special_parcel_classes": [
+      "cold_chain",
+      "fragile"
+    ],
+    "parcels_per_day": 48,
+    "stress_test_parcels": 100,
+    "horizon_slots": 12,
+    "time_window_width_slots": 3,
+    "charging_bays": 2,
+    "bn_extra_causes": [
+      "roadworks",
+      "sensor_outage"
+    ],
+    "risk_lambda": 0.53,
+    "disruptions": [
+      {
+        "slot": 3,
+        "type": "road_closure",
+        "target": 0
+      },
+      {
+        "slot": 5,
+        "type": "depot_outage",
+        "target": 2
+      },
+      {
+        "slot": 7,
+        "type": "rival_swarm",
+        "target": 4
+      }
+    ],
+    "slip_probability": 0.29,
+    "adversary": "interceptor",
+    "adversary_search_depth": 4,
+    "slot_length": 400.0,
+    "n_customers": 24,
+    "special_share": 0.35,
+    "rush_hour_slots": [
+      2,
+      3,
+      8,
+      9
+    ],
+    "closure_segment_size": 6,
+    "interception_delay": 20.0,
+    "rival_slowdown": 2.0,
+    "seed": 488715
+  },
+  "n_days": 15,
+  "day_seeds": [
+    497715,
+    497716,
+    497717,
+    497718,
+    497719,
+    497720,
+    497721,
+    497722,
+    497723,
+    497724,
+    497725,
+    497726,
+    497727,
+    497728,
+    497729
+  ],
+  "summary": {
+    "C0": {
+      "on_time_rate": {
+        "n": 15,
+        "mean": 0.347,
+        "ci_low": 0.304,
+        "ci_high": 0.39,
+        "margin": 0.043
+      },
+      "total_cost": {
+        "n": 15,
+        "mean": 9875.633,
+        "ci_low": 8365.21,
+        "ci_high": 11386.057,
+        "margin": 1510.423
+      },
+      "interceptions": {
+        "n": 15,
+        "mean": 9.533,
+        "ci_low": 7.549,
+        "ci_high": 11.518,
+        "margin": 1.984
+      },
+      "missed": {
+        "n": 15,
+        "mean": 11.133,
+        "ci_low": 5.367,
+        "ci_high": 16.899,
+        "margin": 5.766
+      },
+      "mean_lateness": {
+        "n": 15,
+        "mean": 921.813,
+        "ci_low": 751.898,
+        "ci_high": 1091.728,
+        "margin": 169.915
+      }
+    },
+    "C1": {
+      "on_time_rate": {
+        "n": 15,
+        "mean": 0.472,
+        "ci_low": 0.354,
+        "ci_high": 0.591,
+        "margin": 0.119
+      },
+      "total_cost": {
+        "n": 15,
+        "mean": 12669.967,
+        "ci_low": 10479.543,
+        "ci_high": 14860.39,
+        "margin": 2190.424
+      },
+      "interceptions": {
+        "n": 15,
+        "mean": 11.333,
+        "ci_low": 10.015,
+        "ci_high": 12.652,
+        "margin": 1.318
+      },
+      "missed": {
+        "n": 15,
+        "mean": 8.2,
+        "ci_low": 3.894,
+        "ci_high": 12.506,
+        "margin": 4.306
+      },
+      "mean_lateness": {
+        "n": 15,
+        "mean": 389.96,
+        "ci_low": 238.262,
+        "ci_high": 541.658,
+        "margin": 151.698
+      }
+    },
+    "C2": {
+      "on_time_rate": {
+        "n": 15,
+        "mean": 0.5,
+        "ci_low": 0.375,
+        "ci_high": 0.625,
+        "margin": 0.125
+      },
+      "total_cost": {
+        "n": 15,
+        "mean": 12637.6,
+        "ci_low": 10252.887,
+        "ci_high": 15022.313,
+        "margin": 2384.713
+      },
+      "interceptions": {
+        "n": 15,
+        "mean": 10.867,
+        "ci_low": 9.274,
+        "ci_high": 12.459,
+        "margin": 1.592
+      },
+      "missed": {
+        "n": 15,
+        "mean": 8.667,
+        "ci_low": 4.642,
+        "ci_high": 12.691,
+        "margin": 4.024
+      },
+      "mean_lateness": {
+        "n": 15,
+        "mean": 376.409,
+        "ci_low": 208.011,
+        "ci_high": 544.808,
+        "margin": 168.399
+      }
+    }
+  },
+  "paired_differences": {
+    "C1-C0": {
+      "on_time_rate": {
+        "n": 15,
+        "mean": 0.125,
+        "ci_low": 0.008,
+        "ci_high": 0.242,
+        "margin": 0.117
+      },
+      "total_cost": {
+        "n": 15,
+        "mean": 2794.333,
+        "ci_low": 1340.947,
+        "ci_high": 4247.72,
+        "margin": 1453.387
+      },
+      "interceptions": {
+        "n": 15,
+        "mean": 1.8,
+        "ci_low": -0.387,
+        "ci_high": 3.987,
+        "margin": 2.187
+      },
+      "missed": {
+        "n": 15,
+        "mean": -2.933,
+        "ci_low": -7.95,
+        "ci_high": 2.083,
+        "margin": 5.017
+      },
+      "mean_lateness": {
+        "n": 15,
+        "mean": -531.853,
+        "ci_low": -736.102,
+        "ci_high": -327.604,
+        "margin": 204.249
+      }
+    },
+    "C2-C1": {
+      "on_time_rate": {
+        "n": 15,
+        "mean": 0.028,
+        "ci_low": -0.003,
+        "ci_high": 0.059,
+        "margin": 0.031
+      },
+      "total_cost": {
+        "n": 15,
+        "mean": -32.367,
+        "ci_low": -1186.129,
+        "ci_high": 1121.395,
+        "margin": 1153.762
+      },
+      "interceptions": {
+        "n": 15,
+        "mean": -0.467,
+        "ci_low": -1.326,
+        "ci_high": 0.393,
+        "margin": 0.86
+      },
+      "missed": {
+        "n": 15,
+        "mean": 0.467,
+        "ci_low": -1.677,
+        "ci_high": 2.61,
+        "margin": 2.143
+      },
+      "mean_lateness": {
+        "n": 15,
+        "mean": -13.551,
+        "ci_low": -87.065,
+        "ci_high": 59.964,
+        "margin": 73.514
+      }
+    },
+    "C2-C0": {
+      "on_time_rate": {
+        "n": 15,
+        "mean": 0.153,
+        "ci_low": 0.03,
+        "ci_high": 0.275,
+        "margin": 0.122
+      },
+      "total_cost": {
+        "n": 15,
+        "mean": 2761.967,
+        "ci_low": 1013.183,
+        "ci_high": 4510.75,
+        "margin": 1748.784
+      },
+      "interceptions": {
+        "n": 15,
+        "mean": 1.333,
+        "ci_low": -0.947,
+        "ci_high": 3.613,
+        "margin": 2.28
+      },
+      "missed": {
+        "n": 15,
+        "mean": -2.467,
+        "ci_low": -7.028,
+        "ci_high": 2.094,
+        "margin": 4.561
+      },
+      "mean_lateness": {
+        "n": 15,
+        "mean": -545.404,
+        "ci_low": -788.079,
+        "ci_high": -302.729,
+        "margin": 242.675
+      }
+    }
+  },
+  "days": {
+    "C0": [
+      {
+        "config": "C0",
+        "seed": 497715,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 45,
+        "on_time": 15,
+        "on_time_rate": 0.3125,
+        "missed": 3,
+        "mean_lateness": 1185.8,
+        "total_cost": 9571.5,
+        "interceptions": 8,
+        "replans": {
+          "slip": 790,
+          "wind": 292,
+          "closure": 18,
+          "rival": 269
+        },
+        "reschedules": 0,
+        "depot_waits": 3,
+        "game_moves": 269,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497716,
+        "rain": true,
+        "roadworks_corridors": [
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 25,
+        "on_time": 15,
+        "on_time_rate": 0.3125,
+        "missed": 23,
+        "mean_lateness": 640.26,
+        "total_cost": 11109.5,
+        "interceptions": 8,
+        "replans": {
+          "slip": 929,
+          "wind": 424,
+          "closure": 24,
+          "rival": 297
+        },
+        "reschedules": 0,
+        "depot_waits": 2,
+        "game_moves": 297,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497717,
+        "rain": false,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 48,
+        "on_time": 20,
+        "on_time_rate": 0.4167,
+        "missed": 0,
+        "mean_lateness": 785.2,
+        "total_cost": 6383.0,
+        "interceptions": 11,
+        "replans": {
+          "slip": 403,
+          "wind": 138,
+          "closure": 16,
+          "rival": 162
+        },
+        "reschedules": 0,
+        "depot_waits": 3,
+        "game_moves": 162,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497718,
+        "rain": false,
+        "roadworks_corridors": [
+          0,
+          1
+        ],
+        "sensor_outage_vans": [
+          4
+        ],
+        "parcels": 48,
+        "delivered": 48,
+        "on_time": 19,
+        "on_time_rate": 0.3958,
+        "missed": 0,
+        "mean_lateness": 1016.05,
+        "total_cost": 7843.5,
+        "interceptions": 7,
+        "replans": {
+          "slip": 470,
+          "wind": 163,
+          "closure": 15,
+          "rival": 411
+        },
+        "reschedules": 0,
+        "depot_waits": 2,
+        "game_moves": 411,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497719,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [
+          3
+        ],
+        "parcels": 48,
+        "delivered": 41,
+        "on_time": 21,
+        "on_time_rate": 0.4375,
+        "missed": 7,
+        "mean_lateness": 989.91,
+        "total_cost": 9479.5,
+        "interceptions": 13,
+        "replans": {
+          "slip": 779,
+          "wind": 284,
+          "closure": 14,
+          "rival": 149
+        },
+        "reschedules": 0,
+        "depot_waits": 3,
+        "game_moves": 149,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497720,
+        "rain": true,
+        "roadworks_corridors": [
+          1,
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 33,
+        "on_time": 18,
+        "on_time_rate": 0.375,
+        "missed": 15,
+        "mean_lateness": 916.3,
+        "total_cost": 9810.0,
+        "interceptions": 11,
+        "replans": {
+          "slip": 767,
+          "wind": 319,
+          "closure": 33,
+          "rival": 315
+        },
+        "reschedules": 0,
+        "depot_waits": 2,
+        "game_moves": 315,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497721,
+        "rain": true,
+        "roadworks_corridors": [
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 36,
+        "on_time": 15,
+        "on_time_rate": 0.3125,
+        "missed": 12,
+        "mean_lateness": 960.17,
+        "total_cost": 10626.0,
+        "interceptions": 12,
+        "replans": {
+          "slip": 845,
+          "wind": 364,
+          "closure": 34,
+          "rival": 177
+        },
+        "reschedules": 0,
+        "depot_waits": 2,
+        "game_moves": 177,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497722,
+        "rain": false,
+        "roadworks_corridors": [
+          3
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 25,
+        "on_time": 16,
+        "on_time_rate": 0.3333,
+        "missed": 23,
+        "mean_lateness": 592.82,
+        "total_cost": 12197.0,
+        "interceptions": 3,
+        "replans": {
+          "slip": 279,
+          "wind": 74,
+          "closure": 23,
+          "rival": 7902
+        },
+        "reschedules": 0,
+        "depot_waits": 2,
+        "game_moves": 7902,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497723,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [
+          4
+        ],
+        "parcels": 48,
+        "delivered": 44,
+        "on_time": 19,
+        "on_time_rate": 0.3958,
+        "missed": 4,
+        "mean_lateness": 996.14,
+        "total_cost": 7049.0,
+        "interceptions": 13,
+        "replans": {
+          "slip": 549,
+          "wind": 186,
+          "closure": 6,
+          "rival": 135
+        },
+        "reschedules": 0,
+        "depot_waits": 2,
+        "game_moves": 135,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497724,
+        "rain": false,
+        "roadworks_corridors": [
+          3
+        ],
+        "sensor_outage_vans": [
+          1,
+          3
+        ],
+        "parcels": 48,
+        "delivered": 19,
+        "on_time": 15,
+        "on_time_rate": 0.3125,
+        "missed": 29,
+        "mean_lateness": 267.79,
+        "total_cost": 12933.0,
+        "interceptions": 2,
+        "replans": {
+          "slip": 289,
+          "wind": 67,
+          "closure": 11,
+          "rival": 8626
+        },
+        "reschedules": 0,
+        "depot_waits": 2,
+        "game_moves": 8626,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497725,
+        "rain": false,
+        "roadworks_corridors": [
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 40,
+        "on_time": 21,
+        "on_time_rate": 0.4375,
+        "missed": 8,
+        "mean_lateness": 895.79,
+        "total_cost": 9719.5,
+        "interceptions": 10,
+        "replans": {
+          "slip": 589,
+          "wind": 259,
+          "closure": 29,
+          "rival": 308
+        },
+        "reschedules": 0,
+        "depot_waits": 3,
+        "game_moves": 308,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497726,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 45,
+        "on_time": 21,
+        "on_time_rate": 0.4375,
+        "missed": 3,
+        "mean_lateness": 856.98,
+        "total_cost": 8878.5,
+        "interceptions": 10,
+        "replans": {
+          "slip": 730,
+          "wind": 241,
+          "closure": 16,
+          "rival": 174
+        },
+        "reschedules": 0,
+        "depot_waits": 3,
+        "game_moves": 174,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497727,
+        "rain": true,
+        "roadworks_corridors": [
+          1,
+          3
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 19,
+        "on_time": 9,
+        "on_time_rate": 0.1875,
+        "missed": 29,
+        "mean_lateness": 870.84,
+        "total_cost": 17025.5,
+        "interceptions": 8,
+        "replans": {
+          "slip": 482,
+          "wind": 130,
+          "closure": 33,
+          "rival": 1220
+        },
+        "reschedules": 0,
+        "depot_waits": 2,
+        "game_moves": 1220,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497728,
+        "rain": false,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 48,
+        "on_time": 16,
+        "on_time_rate": 0.3333,
+        "missed": 0,
+        "mean_lateness": 1230.62,
+        "total_cost": 6855.5,
+        "interceptions": 13,
+        "replans": {
+          "slip": 420,
+          "wind": 128,
+          "closure": 6,
+          "rival": 326
+        },
+        "reschedules": 0,
+        "depot_waits": 3,
+        "game_moves": 326,
+        "schedules": []
+      },
+      {
+        "config": "C0",
+        "seed": 497729,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [
+          1,
+          2
+        ],
+        "parcels": 48,
+        "delivered": 37,
+        "on_time": 10,
+        "on_time_rate": 0.2083,
+        "missed": 11,
+        "mean_lateness": 1622.53,
+        "total_cost": 8653.5,
+        "interceptions": 14,
+        "replans": {
+          "slip": 697,
+          "wind": 267,
+          "closure": 10,
+          "rival": 133
+        },
+        "reschedules": 0,
+        "depot_waits": 2,
+        "game_moves": 133,
+        "schedules": []
+      }
+    ],
+    "C1": [
+      {
+        "config": "C1",
+        "seed": 497715,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 47,
+        "on_time": 18,
+        "on_time_rate": 0.375,
+        "missed": 1,
+        "mean_lateness": 510.43,
+        "total_cost": 12845.5,
+        "interceptions": 14,
+        "replans": {
+          "slip": 1112,
+          "wind": 399,
+          "closure": 18,
+          "rival": 474
+        },
+        "reschedules": 3,
+        "depot_waits": 4,
+        "game_moves": 474,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 328.777
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 41,
+            "assignments_tried": 6123,
+            "runtime_ms": 290.957
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 910.615
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 627.981
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497716,
+        "rain": true,
+        "roadworks_corridors": [
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 42,
+        "on_time": 18,
+        "on_time_rate": 0.375,
+        "missed": 6,
+        "mean_lateness": 388.15,
+        "total_cost": 15475.0,
+        "interceptions": 12,
+        "replans": {
+          "slip": 1239,
+          "wind": 464,
+          "closure": 32,
+          "rival": 326
+        },
+        "reschedules": 3,
+        "depot_waits": 2,
+        "game_moves": 326,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 374.332
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 42,
+            "assignments_tried": 6126,
+            "runtime_ms": 394.25
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 32,
+            "assignments_tried": 6096,
+            "runtime_ms": 626.079
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 32,
+            "assignments_tried": 6096,
+            "runtime_ms": 503.345
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497717,
+        "rain": false,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 48,
+        "on_time": 35,
+        "on_time_rate": 0.7292,
+        "missed": 0,
+        "mean_lateness": 95.36,
+        "total_cost": 6875.5,
+        "interceptions": 11,
+        "replans": {
+          "slip": 433,
+          "wind": 143,
+          "closure": 22,
+          "rival": 221
+        },
+        "reschedules": 3,
+        "depot_waits": 4,
+        "game_moves": 221,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 29.949
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 39,
+            "assignments_tried": 39,
+            "runtime_ms": 28.045
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 33,
+            "assignments_tried": 6099,
+            "runtime_ms": 244.24
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 33,
+            "assignments_tried": 6099,
+            "runtime_ms": 319.059
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497718,
+        "rain": false,
+        "roadworks_corridors": [
+          0,
+          1
+        ],
+        "sensor_outage_vans": [
+          4
+        ],
+        "parcels": 48,
+        "delivered": 48,
+        "on_time": 40,
+        "on_time_rate": 0.8333,
+        "missed": 0,
+        "mean_lateness": 34.27,
+        "total_cost": 8471.5,
+        "interceptions": 10,
+        "replans": {
+          "slip": 517,
+          "wind": 166,
+          "closure": 27,
+          "rival": 394
+        },
+        "reschedules": 3,
+        "depot_waits": 3,
+        "game_moves": 394,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 25.803
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 38,
+            "assignments_tried": 38,
+            "runtime_ms": 24.714
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 29,
+            "assignments_tried": 6087,
+            "runtime_ms": 173.076
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 29,
+            "assignments_tried": 6087,
+            "runtime_ms": 173.374
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497719,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [
+          3
+        ],
+        "parcels": 48,
+        "delivered": 46,
+        "on_time": 20,
+        "on_time_rate": 0.4167,
+        "missed": 2,
+        "mean_lateness": 464.23,
+        "total_cost": 12304.5,
+        "interceptions": 13,
+        "replans": {
+          "slip": 1041,
+          "wind": 373,
+          "closure": 29,
+          "rival": 269
+        },
+        "reschedules": 3,
+        "depot_waits": 1,
+        "game_moves": 269,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 324.194
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 6120,
+            "runtime_ms": 313.914
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 850.732
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 729.673
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497720,
+        "rain": true,
+        "roadworks_corridors": [
+          1,
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 38,
+        "on_time": 14,
+        "on_time_rate": 0.2917,
+        "missed": 10,
+        "mean_lateness": 752.72,
+        "total_cost": 16613.0,
+        "interceptions": 12,
+        "replans": {
+          "slip": 1312,
+          "wind": 545,
+          "closure": 46,
+          "rival": 318
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 318,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 25.596
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 42,
+            "assignments_tried": 6126,
+            "runtime_ms": 285.258
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 38,
+            "assignments_tried": 6114,
+            "runtime_ms": 735.537
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 38,
+            "assignments_tried": 6114,
+            "runtime_ms": 657.115
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497721,
+        "rain": true,
+        "roadworks_corridors": [
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 36,
+        "on_time": 12,
+        "on_time_rate": 0.25,
+        "missed": 12,
+        "mean_lateness": 566.65,
+        "total_cost": 15139.0,
+        "interceptions": 14,
+        "replans": {
+          "slip": 1258,
+          "wind": 495,
+          "closure": 37,
+          "rival": 322
+        },
+        "reschedules": 3,
+        "depot_waits": 1,
+        "game_moves": 322,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 269.551
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 41,
+            "assignments_tried": 6123,
+            "runtime_ms": 316.682
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 6120,
+            "runtime_ms": 1693.931
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 6120,
+            "runtime_ms": 1276.758
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497722,
+        "rain": false,
+        "roadworks_corridors": [
+          3
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 34,
+        "on_time": 25,
+        "on_time_rate": 0.5208,
+        "missed": 14,
+        "mean_lateness": 130.19,
+        "total_cost": 12702.0,
+        "interceptions": 10,
+        "replans": {
+          "slip": 493,
+          "wind": 148,
+          "closure": 32,
+          "rival": 2646
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 2646,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 28.443
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 38,
+            "assignments_tried": 38,
+            "runtime_ms": 24.019
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 28,
+            "assignments_tried": 6084,
+            "runtime_ms": 183.468
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 28,
+            "assignments_tried": 6084,
+            "runtime_ms": 179.891
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497723,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [
+          4
+        ],
+        "parcels": 48,
+        "delivered": 48,
+        "on_time": 28,
+        "on_time_rate": 0.5833,
+        "missed": 0,
+        "mean_lateness": 463.66,
+        "total_cost": 9962.5,
+        "interceptions": 11,
+        "replans": {
+          "slip": 795,
+          "wind": 278,
+          "closure": 9,
+          "rival": 447
+        },
+        "reschedules": 3,
+        "depot_waits": 1,
+        "game_moves": 447,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 360.539
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 41,
+            "assignments_tried": 6123,
+            "runtime_ms": 329.765
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 1002.513
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 727.717
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497724,
+        "rain": false,
+        "roadworks_corridors": [
+          3
+        ],
+        "sensor_outage_vans": [
+          1,
+          3
+        ],
+        "parcels": 48,
+        "delivered": 36,
+        "on_time": 28,
+        "on_time_rate": 0.5833,
+        "missed": 12,
+        "mean_lateness": 80.68,
+        "total_cost": 17746.0,
+        "interceptions": 12,
+        "replans": {
+          "slip": 664,
+          "wind": 157,
+          "closure": 26,
+          "rival": 776
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 776,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 29.866
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 38,
+            "assignments_tried": 38,
+            "runtime_ms": 21.227
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 32,
+            "assignments_tried": 6096,
+            "runtime_ms": 204.761
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 32,
+            "assignments_tried": 32,
+            "runtime_ms": 1.669
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497725,
+        "rain": false,
+        "roadworks_corridors": [
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 22,
+        "on_time": 12,
+        "on_time_rate": 0.25,
+        "missed": 26,
+        "mean_lateness": 527.25,
+        "total_cost": 18070.5,
+        "interceptions": 13,
+        "replans": {
+          "slip": 1111,
+          "wind": 569,
+          "closure": 22,
+          "rival": 318
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 318,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 24.577
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 40,
+            "assignments_tried": 40,
+            "runtime_ms": 22.598
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 34,
+            "assignments_tried": 6102,
+            "runtime_ms": 225.361
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 34,
+            "assignments_tried": 6102,
+            "runtime_ms": 200.889
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497726,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 36,
+        "on_time": 17,
+        "on_time_rate": 0.3542,
+        "missed": 12,
+        "mean_lateness": 430.12,
+        "total_cost": 8285.5,
+        "interceptions": 12,
+        "replans": {
+          "slip": 697,
+          "wind": 216,
+          "closure": 13,
+          "rival": 300
+        },
+        "reschedules": 3,
+        "depot_waits": 1,
+        "game_moves": 300,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 385.133
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 6120,
+            "runtime_ms": 384.461
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 36,
+            "assignments_tried": 6108,
+            "runtime_ms": 986.913
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 36,
+            "assignments_tried": 6108,
+            "runtime_ms": 911.346
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497727,
+        "rain": true,
+        "roadworks_corridors": [
+          1,
+          3
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 31,
+        "on_time": 10,
+        "on_time_rate": 0.2083,
+        "missed": 17,
+        "mean_lateness": 949.1,
+        "total_cost": 17386.5,
+        "interceptions": 5,
+        "replans": {
+          "slip": 832,
+          "wind": 235,
+          "closure": 48,
+          "rival": 6069
+        },
+        "reschedules": 3,
+        "depot_waits": 1,
+        "game_moves": 6069,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 335.479
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 6120,
+            "runtime_ms": 342.971
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 5362,
+            "runtime_ms": 2000.388
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 6120,
+            "runtime_ms": 1523.733
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497728,
+        "rain": false,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 48,
+        "on_time": 43,
+        "on_time_rate": 0.8958,
+        "missed": 0,
+        "mean_lateness": 4.18,
+        "total_cost": 6996.5,
+        "interceptions": 8,
+        "replans": {
+          "slip": 440,
+          "wind": 140,
+          "closure": 13,
+          "rival": 508
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 508,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 24.645
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 42,
+            "assignments_tried": 42,
+            "runtime_ms": 22.69
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 28,
+            "assignments_tried": 28,
+            "runtime_ms": 2.535
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 28,
+            "assignments_tried": 28,
+            "runtime_ms": 2.533
+          }
+        ]
+      },
+      {
+        "config": "C1",
+        "seed": 497729,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [
+          1,
+          2
+        ],
+        "parcels": 48,
+        "delivered": 37,
+        "on_time": 20,
+        "on_time_rate": 0.4167,
+        "missed": 11,
+        "mean_lateness": 452.41,
+        "total_cost": 11176.0,
+        "interceptions": 13,
+        "replans": {
+          "slip": 923,
+          "wind": 362,
+          "closure": 18,
+          "rival": 364
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 364,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 296.008
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 39,
+            "assignments_tried": 6117,
+            "runtime_ms": 283.538
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 34,
+            "assignments_tried": 6102,
+            "runtime_ms": 954.69
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 34,
+            "assignments_tried": 6102,
+            "runtime_ms": 635.798
+          }
+        ]
+      }
+    ],
+    "C2": [
+      {
+        "config": "C2",
+        "seed": 497715,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 47,
+        "on_time": 20,
+        "on_time_rate": 0.4167,
+        "missed": 1,
+        "mean_lateness": 439.43,
+        "total_cost": 11538.0,
+        "interceptions": 14,
+        "replans": {
+          "slip": 992,
+          "wind": 340,
+          "closure": 18,
+          "rival": 367
+        },
+        "reschedules": 3,
+        "depot_waits": 7,
+        "game_moves": 367,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 315.356
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 41,
+            "assignments_tried": 6123,
+            "runtime_ms": 299.52
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 953.682
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 662.87
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497716,
+        "rain": true,
+        "roadworks_corridors": [
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 41,
+        "on_time": 16,
+        "on_time_rate": 0.3333,
+        "missed": 7,
+        "mean_lateness": 661.57,
+        "total_cost": 17605.5,
+        "interceptions": 14,
+        "replans": {
+          "slip": 1418,
+          "wind": 575,
+          "closure": 34,
+          "rival": 253
+        },
+        "reschedules": 3,
+        "depot_waits": 3,
+        "game_moves": 253,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 397.469
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 42,
+            "assignments_tried": 6126,
+            "runtime_ms": 431.877
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 1617.349
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 1050.323
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497717,
+        "rain": false,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 44,
+        "on_time": 34,
+        "on_time_rate": 0.7083,
+        "missed": 4,
+        "mean_lateness": 72.7,
+        "total_cost": 8960.5,
+        "interceptions": 6,
+        "replans": {
+          "slip": 541,
+          "wind": 174,
+          "closure": 14,
+          "rival": 744
+        },
+        "reschedules": 3,
+        "depot_waits": 4,
+        "game_moves": 744,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 39.861
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 39,
+            "assignments_tried": 39,
+            "runtime_ms": 34.551
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 33,
+            "assignments_tried": 6099,
+            "runtime_ms": 259.363
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 33,
+            "assignments_tried": 6099,
+            "runtime_ms": 338.89
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497718,
+        "rain": false,
+        "roadworks_corridors": [
+          0,
+          1
+        ],
+        "sensor_outage_vans": [
+          4
+        ],
+        "parcels": 48,
+        "delivered": 48,
+        "on_time": 44,
+        "on_time_rate": 0.9167,
+        "missed": 0,
+        "mean_lateness": 15.54,
+        "total_cost": 7770.5,
+        "interceptions": 10,
+        "replans": {
+          "slip": 494,
+          "wind": 153,
+          "closure": 22,
+          "rival": 344
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 344,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 35.566
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 38,
+            "assignments_tried": 38,
+            "runtime_ms": 30.725
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 29,
+            "assignments_tried": 6087,
+            "runtime_ms": 188.645
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 29,
+            "assignments_tried": 6087,
+            "runtime_ms": 187.239
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497719,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [
+          3
+        ],
+        "parcels": 48,
+        "delivered": 47,
+        "on_time": 23,
+        "on_time_rate": 0.4792,
+        "missed": 1,
+        "mean_lateness": 418.4,
+        "total_cost": 11829.5,
+        "interceptions": 13,
+        "replans": {
+          "slip": 1008,
+          "wind": 362,
+          "closure": 25,
+          "rival": 288
+        },
+        "reschedules": 3,
+        "depot_waits": 2,
+        "game_moves": 288,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 336.334
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 6120,
+            "runtime_ms": 328.461
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 929.459
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 795.601
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497720,
+        "rain": true,
+        "roadworks_corridors": [
+          1,
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 35,
+        "on_time": 16,
+        "on_time_rate": 0.3333,
+        "missed": 13,
+        "mean_lateness": 977.79,
+        "total_cost": 20216.0,
+        "interceptions": 12,
+        "replans": {
+          "slip": 1645,
+          "wind": 731,
+          "closure": 48,
+          "rival": 343
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 343,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 35.184
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 42,
+            "assignments_tried": 6126,
+            "runtime_ms": 289.435
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 977.487
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 803.413
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497721,
+        "rain": true,
+        "roadworks_corridors": [
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 27,
+        "on_time": 13,
+        "on_time_rate": 0.2708,
+        "missed": 21,
+        "mean_lateness": 321.67,
+        "total_cost": 18096.5,
+        "interceptions": 14,
+        "replans": {
+          "slip": 1440,
+          "wind": 616,
+          "closure": 46,
+          "rival": 231
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 231,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 263.307
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 41,
+            "assignments_tried": 6123,
+            "runtime_ms": 341.475
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 1268.911
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 37,
+            "assignments_tried": 6111,
+            "runtime_ms": 541.147
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497722,
+        "rain": false,
+        "roadworks_corridors": [
+          3
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 32,
+        "on_time": 25,
+        "on_time_rate": 0.5208,
+        "missed": 16,
+        "mean_lateness": 103.23,
+        "total_cost": 13077.5,
+        "interceptions": 8,
+        "replans": {
+          "slip": 456,
+          "wind": 133,
+          "closure": 31,
+          "rival": 4997
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 4997,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 36.487
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 38,
+            "assignments_tried": 38,
+            "runtime_ms": 30.419
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 28,
+            "assignments_tried": 6084,
+            "runtime_ms": 204.098
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 28,
+            "assignments_tried": 6084,
+            "runtime_ms": 199.379
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497723,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [
+          4
+        ],
+        "parcels": 48,
+        "delivered": 48,
+        "on_time": 24,
+        "on_time_rate": 0.5,
+        "missed": 0,
+        "mean_lateness": 310.33,
+        "total_cost": 9614.0,
+        "interceptions": 12,
+        "replans": {
+          "slip": 773,
+          "wind": 256,
+          "closure": 10,
+          "rival": 265
+        },
+        "reschedules": 3,
+        "depot_waits": 2,
+        "game_moves": 265,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 356.939
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 41,
+            "assignments_tried": 6123,
+            "runtime_ms": 334.988
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 34,
+            "assignments_tried": 6102,
+            "runtime_ms": 653.677
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 34,
+            "assignments_tried": 6102,
+            "runtime_ms": 467.173
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497724,
+        "rain": false,
+        "roadworks_corridors": [
+          3
+        ],
+        "sensor_outage_vans": [
+          1,
+          3
+        ],
+        "parcels": 48,
+        "delivered": 36,
+        "on_time": 29,
+        "on_time_rate": 0.6042,
+        "missed": 12,
+        "mean_lateness": 154.97,
+        "total_cost": 15352.0,
+        "interceptions": 11,
+        "replans": {
+          "slip": 648,
+          "wind": 164,
+          "closure": 22,
+          "rival": 941
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 941,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 38.297
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 38,
+            "assignments_tried": 38,
+            "runtime_ms": 27.536
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 32,
+            "assignments_tried": 6096,
+            "runtime_ms": 236.468
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 32,
+            "assignments_tried": 41,
+            "runtime_ms": 27.471
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497725,
+        "rain": false,
+        "roadworks_corridors": [
+          2
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 32,
+        "on_time": 18,
+        "on_time_rate": 0.375,
+        "missed": 16,
+        "mean_lateness": 487.47,
+        "total_cost": 13631.5,
+        "interceptions": 12,
+        "replans": {
+          "slip": 800,
+          "wind": 403,
+          "closure": 25,
+          "rival": 377
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 377,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 32.672
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 40,
+            "assignments_tried": 40,
+            "runtime_ms": 29.195
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 34,
+            "assignments_tried": 6102,
+            "runtime_ms": 243.836
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 34,
+            "assignments_tried": 139,
+            "runtime_ms": 35.312
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497726,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 36,
+        "on_time": 17,
+        "on_time_rate": 0.3542,
+        "missed": 12,
+        "mean_lateness": 438.4,
+        "total_cost": 8331.5,
+        "interceptions": 12,
+        "replans": {
+          "slip": 700,
+          "wind": 209,
+          "closure": 16,
+          "rival": 333
+        },
+        "reschedules": 3,
+        "depot_waits": 1,
+        "game_moves": 333,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 457.183
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 6120,
+            "runtime_ms": 447.142
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 36,
+            "assignments_tried": 6108,
+            "runtime_ms": 1060.054
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 36,
+            "assignments_tried": 6108,
+            "runtime_ms": 980.985
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497727,
+        "rain": true,
+        "roadworks_corridors": [
+          1,
+          3
+        ],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 31,
+        "on_time": 10,
+        "on_time_rate": 0.2083,
+        "missed": 17,
+        "mean_lateness": 949.1,
+        "total_cost": 17386.5,
+        "interceptions": 5,
+        "replans": {
+          "slip": 832,
+          "wind": 235,
+          "closure": 48,
+          "rival": 6069
+        },
+        "reschedules": 3,
+        "depot_waits": 1,
+        "game_moves": 6069,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 354.881
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 6120,
+            "runtime_ms": 352.586
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 4474,
+            "runtime_ms": 2000.563
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 40,
+            "assignments_tried": 6120,
+            "runtime_ms": 1433.752
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497728,
+        "rain": false,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [],
+        "parcels": 48,
+        "delivered": 48,
+        "on_time": 48,
+        "on_time_rate": 1.0,
+        "missed": 0,
+        "mean_lateness": 0.0,
+        "total_cost": 6046.5,
+        "interceptions": 8,
+        "replans": {
+          "slip": 371,
+          "wind": 111,
+          "closure": 8,
+          "rival": 360
+        },
+        "reschedules": 3,
+        "depot_waits": 0,
+        "game_moves": 360,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 48,
+            "assignments_tried": 48,
+            "runtime_ms": 32.071
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 42,
+            "assignments_tried": 42,
+            "runtime_ms": 28.641
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 28,
+            "assignments_tried": 28,
+            "runtime_ms": 25.939
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "BT+MRV+FC",
+            "status": "solved",
+            "parcels": 28,
+            "assignments_tried": 28,
+            "runtime_ms": 24.862
+          }
+        ]
+      },
+      {
+        "config": "C2",
+        "seed": 497729,
+        "rain": true,
+        "roadworks_corridors": [],
+        "sensor_outage_vans": [
+          1,
+          2
+        ],
+        "parcels": 48,
+        "delivered": 38,
+        "on_time": 23,
+        "on_time_rate": 0.4792,
+        "missed": 10,
+        "mean_lateness": 295.54,
+        "total_cost": 10108.0,
+        "interceptions": 12,
+        "replans": {
+          "slip": 818,
+          "wind": 338,
+          "closure": 18,
+          "rival": 328
+        },
+        "reschedules": 3,
+        "depot_waits": 3,
+        "game_moves": 328,
+        "schedules": [
+          {
+            "t": 0.0,
+            "reason": "morning",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 48,
+            "assignments_tried": 6144,
+            "runtime_ms": 317.123
+          },
+          {
+            "t": 800.0,
+            "reason": "road_closure",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 39,
+            "assignments_tried": 6117,
+            "runtime_ms": 309.313
+          },
+          {
+            "t": 1600.0,
+            "reason": "depot_outage",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 33,
+            "assignments_tried": 6099,
+            "runtime_ms": 1139.431
+          },
+          {
+            "t": 2400.0,
+            "reason": "rival_swarm",
+            "method": "Min-conflicts",
+            "status": "timeout",
+            "parcels": 33,
+            "assignments_tried": 6099,
+            "runtime_ms": 767.592
+          }
+        ]
+      }
+    ]
+  },
+  "rainy_days": 9,
+  "days_with_roadworks": 8,
+  "schedules_solved_by": {
+    "C1": {
+      "morning: Min-conflicts timeout": 8,
+      "road_closure: Min-conflicts timeout": 9,
+      "depot_outage: Min-conflicts timeout": 14,
+      "rival_swarm: Min-conflicts timeout": 13,
+      "morning: BT+MRV+FC solved": 7,
+      "road_closure: BT+MRV+FC solved": 6,
+      "rival_swarm: BT+MRV+FC solved": 2,
+      "depot_outage: BT+MRV+FC solved": 1
+    },
+    "C2": {
+      "morning: Min-conflicts timeout": 8,
+      "road_closure: Min-conflicts timeout": 9,
+      "depot_outage: Min-conflicts timeout": 14,
+      "rival_swarm: Min-conflicts timeout": 12,
+      "morning: BT+MRV+FC solved": 7,
+      "road_closure: BT+MRV+FC solved": 6,
+      "rival_swarm: BT+MRV+FC solved": 3,
+      "depot_outage: BT+MRV+FC solved": 1
+    }
+  }
+}

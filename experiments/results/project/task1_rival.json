@@ -1,0 +1,973 @@
+{
+  "stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)",
+  "settings": {
+    "fleet_size": 4,
+    "vehicle_capacity": 5,
+    "vehicle_capabilities": [
+      [
+        "standard",
+        "cold_chain"
+      ],
+      [
+        "standard",
+        "cold_chain",
+        "fragile"
+      ],
+      [
+        "standard",
+        "fragile"
+      ],
+      [
+        "standard",
+        "cold_chain",
+        "fragile"
+      ]
+    ],
+    "special_parcel_classes": [
+      "cold_chain",
+      "fragile"
+    ],
+    "parcels_per_day": 48,
+    "stress_test_parcels": 100,
+    "horizon_slots": 12,
+    "time_window_width_slots": 3,
+    "charging_bays": 2,
+    "bn_extra_causes": [
+      "roadworks",
+      "sensor_outage"
+    ],
+    "risk_lambda": 0.53,
+    "disruptions": [
+      {
+        "slot": 3,
+        "type": "road_closure",
+        "target": 0
+      },
+      {
+        "slot": 5,
+        "type": "depot_outage",
+        "target": 2
+      },
+      {
+        "slot": 7,
+        "type": "rival_swarm",
+        "target": 4
+      }
+    ],
+    "slip_probability": 0.29,
+    "adversary": "interceptor",
+    "adversary_search_depth": 4,
+    "slot_length": 400.0,
+    "n_customers": 24,
+    "special_share": 0.35,
+    "rush_hour_slots": [
+      2,
+      3,
+      8,
+      9
+    ],
+    "closure_segment_size": 6,
+    "interception_delay": 20.0,
+    "rival_slowdown": 2.0,
+    "seed": 488715
+  },
+  "window_size": 7,
+  "rival": "interceptor",
+  "search_depth": 4,
+  "slip_probability": 0.29,
+  "alert_distance": 5,
+  "max_steps": 150,
+  "depth_comparison": [
+    {
+      "depth": 2,
+      "positions": 40,
+      "same_value_all_three": 40,
+      "minimax_nodes": {
+        "n": 40,
+        "mean": 12.175,
+        "ci_low": 10.784,
+        "ci_high": 13.566,
+        "margin": 1.391
+      },
+      "alpha_beta_ordered_nodes": {
+        "n": 40,
+        "mean": 9.725,
+        "ci_low": 8.795,
+        "ci_high": 10.655,
+        "margin": 0.93
+      },
+      "alpha_beta_unordered_nodes": {
+        "n": 40,
+        "mean": 10.325,
+        "ci_low": 9.366,
+        "ci_high": 11.284,
+        "margin": 0.959
+      },
+      "saved_ordered_pct": 20.12,
+      "saved_unordered_pct": 15.2
+    },
+    {
+      "depth": 3,
+      "positions": 40,
+      "same_value_all_three": 40,
+      "minimax_nodes": {
+        "n": 40,
+        "mean": 36.5,
+        "ci_low": 31.427,
+        "ci_high": 41.573,
+        "margin": 5.073
+      },
+      "alpha_beta_ordered_nodes": {
+        "n": 40,
+        "mean": 21.05,
+        "ci_low": 19.085,
+        "ci_high": 23.015,
+        "margin": 1.965
+      },
+      "alpha_beta_unordered_nodes": {
+        "n": 40,
+        "mean": 26.275,
+        "ci_low": 22.876,
+        "ci_high": 29.674,
+        "margin": 3.399
+      },
+      "saved_ordered_pct": 42.33,
+      "saved_unordered_pct": 28.01
+    },
+    {
+      "depth": 4,
+      "positions": 40,
+      "same_value_all_three": 40,
+      "minimax_nodes": {
+        "n": 40,
+        "mean": 111.35,
+        "ci_low": 92.489,
+        "ci_high": 130.211,
+        "margin": 18.861
+      },
+      "alpha_beta_ordered_nodes": {
+        "n": 40,
+        "mean": 53.0,
+        "ci_low": 46.112,
+        "ci_high": 59.888,
+        "margin": 6.888
+      },
+      "alpha_beta_unordered_nodes": {
+        "n": 40,
+        "mean": 74.125,
+        "ci_low": 60.996,
+        "ci_high": 87.254,
+        "margin": 13.129
+      },
+      "saved_ordered_pct": 52.4,
+      "saved_unordered_pct": 33.43
+    },
+    {
+      "depth": 5,
+      "positions": 40,
+      "same_value_all_three": 40,
+      "minimax_nodes": {
+        "n": 40,
+        "mean": 337.075,
+        "ci_low": 272.067,
+        "ci_high": 402.083,
+        "margin": 65.008
+      },
+      "alpha_beta_ordered_nodes": {
+        "n": 40,
+        "mean": 95.825,
+        "ci_low": 82.374,
+        "ci_high": 109.276,
+        "margin": 13.451
+      },
+      "alpha_beta_unordered_nodes": {
+        "n": 40,
+        "mean": 153.1,
+        "ci_low": 122.503,
+        "ci_high": 183.697,
+        "margin": 30.597
+      },
+      "saved_ordered_pct": 71.57,
+      "saved_unordered_pct": 54.58
+    }
+  ],
+  "tuning": [
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 5,
+      "losses": 8,
+      "avg_deliveries": 3.45
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 4,
+      "losses": 8,
+      "avg_deliveries": 3.3
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 3,
+      "losses": 8,
+      "avg_deliveries": 3.4
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 3,
+      "losses": 10,
+      "avg_deliveries": 3.3
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 60.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 3,
+      "losses": 12,
+      "avg_deliveries": 3.35
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 2,
+      "losses": 12,
+      "avg_deliveries": 3.15
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 20.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 2,
+      "losses": 12,
+      "avg_deliveries": 3.15
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 30.0,
+        "w_rival_dist": 90.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 1,
+      "losses": 9,
+      "avg_deliveries": 3.15
+    },
+    {
+      "weights": {
+        "w_progress": 250.0,
+        "w_stop_dist": 120.0,
+        "w_rival_dist": 45.0,
+        "w_mobility": 20.0,
+        "w_terrain": 15.0,
+        "w_rival_goal": 20.0
+      },
+      "n_games": 20,
+      "wins": 1,
+      "losses": 14,
+      "avg_deliveries": 2.95
+    }
+  ],
+  "selected_weights": {
+    "w_progress": 250.0,
+    "w_stop_dist": 60.0,
+    "w_rival_dist": 45.0,
+    "w_mobility": 20.0,
+    "w_terrain": 15.0,
+    "w_rival_goal": 20.0
+  },
+  "games": {
+    "n_games": 40,
+    "wins": 6,
+    "draws": 14,
+    "losses": 20,
+    "win_rate": 0.15,
+    "win_ci_95": [
+      0.0706,
+      0.2907
+    ],
+    "draw_rate": 0.35,
+    "draw_ci_95": [
+      0.2213,
+      0.5049
+    ],
+    "loss_rate": 0.5,
+    "loss_ci_95": [
+      0.352,
+      0.648
+    ],
+    "deliveries": {
+      "n": 40,
+      "mean": 3.25,
+      "ci_low": 2.782,
+      "ci_high": 3.718,
+      "margin": 0.468
+    },
+    "steps": {
+      "n": 40,
+      "mean": 93.525,
+      "ci_low": 77.62,
+      "ci_high": 109.43,
+      "margin": 15.905
+    },
+    "replans_per_game": {
+      "n": 40,
+      "mean": 40.6,
+      "ci_low": 33.273,
+      "ci_high": 47.927,
+      "margin": 7.327
+    },
+    "replans_per_100_steps": {
+      "n": 40,
+      "mean": 43.759,
+      "ci_low": 40.992,
+      "ci_high": 46.526,
+      "margin": 2.767
+    },
+    "replans_by_cause": {
+      "slip": {
+        "n": 40,
+        "mean": 26.1,
+        "ci_low": 21.223,
+        "ci_high": 30.977,
+        "margin": 4.877
+      },
+      "wind": {
+        "n": 40,
+        "mean": 8.525,
+        "ci_low": 6.646,
+        "ci_high": 10.404,
+        "margin": 1.879
+      },
+      "closure": {
+        "n": 40,
+        "mean": 0.55,
+        "ci_low": 0.31,
+        "ci_high": 0.79,
+        "margin": 0.24
+      },
+      "rival": {
+        "n": 40,
+        "mean": 5.425,
+        "ci_low": 4.026,
+        "ci_high": 6.824,
+        "margin": 1.399
+      }
+    },
+    "slips_per_game": {
+      "n": 40,
+      "mean": 26.3,
+      "ci_low": 21.456,
+      "ci_high": 31.144,
+      "margin": 4.844
+    },
+    "extra_cost_per_slip": {
+      "n": 467,
+      "mean": 7.012,
+      "ci_low": 6.597,
+      "ci_high": 7.426,
+      "margin": 0.415
+    },
+    "game_moves_per_game": {
+      "n": 40,
+      "mean": 46.775,
+      "ci_low": 35.312,
+      "ci_high": 58.238,
+      "margin": 11.463
+    },
+    "losses_on_a_slip_or_push_step": 17,
+    "window_nodes_per_decision": {
+      "n": 2775,
+      "mean": 59.514,
+      "ci_low": 58.705,
+      "ci_high": 60.322,
+      "margin": 0.809
+    }
+  },
+  "full_board_same_seeds": {
+    "n_games": 40,
+    "wins": 11,
+    "draws": 13,
+    "losses": 16,
+    "win_rate": 0.275,
+    "win_ci_95": [
+      0.1611,
+      0.4284
+    ],
+    "draw_rate": 0.325,
+    "draw_ci_95": [
+      0.2008,
+      0.4798
+    ],
+    "loss_rate": 0.4,
+    "loss_ci_95": [
+      0.2635,
+      0.554
+    ],
+    "deliveries": {
+      "n": 40,
+      "mean": 3.575,
+      "ci_low": 3.029,
+      "ci_high": 4.121,
+      "margin": 0.546
+    },
+    "steps": {
+      "n": 40,
+      "mean": 98.375,
+      "ci_low": 82.906,
+      "ci_high": 113.844,
+      "margin": 15.469
+    },
+    "replans_per_game": {
+      "n": 40,
+      "mean": 44.675,
+      "ci_low": 36.834,
+      "ci_high": 52.516,
+      "margin": 7.841
+    },
+    "replans_per_100_steps": {
+      "n": 40,
+      "mean": 45.227,
+      "ci_low": 42.368,
+      "ci_high": 48.086,
+      "margin": 2.859
+    },
+    "replans_by_cause": {
+      "slip": {
+        "n": 40,
+        "mean": 27.3,
+        "ci_low": 22.557,
+        "ci_high": 32.043,
+        "margin": 4.743
+      },
+      "wind": {
+        "n": 40,
+        "mean": 8.725,
+        "ci_low": 7.045,
+        "ci_high": 10.405,
+        "margin": 1.68
+      },
+      "closure": {
+        "n": 40,
+        "mean": 0.75,
+        "ci_low": 0.454,
+        "ci_high": 1.046,
+        "margin": 0.296
+      },
+      "rival": {
+        "n": 40,
+        "mean": 7.9,
+        "ci_low": 5.633,
+        "ci_high": 10.167,
+        "margin": 2.267
+      }
+    },
+    "slips_per_game": {
+      "n": 40,
+      "mean": 27.45,
+      "ci_low": 22.732,
+      "ci_high": 32.168,
+      "margin": 4.718
+    },
+    "extra_cost_per_slip": {
+      "n": 638,
+      "mean": 6.975,
+      "ci_low": 6.634,
+      "ci_high": 7.315,
+      "margin": 0.34
+    },
+    "game_moves_per_game": {
+      "n": 40,
+      "mean": 35.6,
+      "ci_low": 27.49,
+      "ci_high": 43.71,
+      "margin": 8.11
+    },
+    "losses_on_a_slip_or_push_step": 13
+  },
+  "no_slip_same_seeds": {
+    "n_games": 40,
+    "wins": 28,
+    "draws": 12,
+    "losses": 0,
+    "win_rate": 0.7,
+    "win_ci_95": [
+      0.5457,
+      0.8193
+    ],
+    "draw_rate": 0.3,
+    "draw_ci_95": [
+      0.1807,
+      0.4543
+    ],
+    "loss_rate": 0.0,
+    "loss_ci_95": [
+      0.0,
+      0.0876
+    ],
+    "deliveries": {
+      "n": 40,
+      "mean": 5.1,
+      "ci_low": 4.655,
+      "ci_high": 5.545,
+      "margin": 0.445
+    },
+    "steps": {
+      "n": 40,
+      "mean": 87.525,
+      "ci_low": 73.422,
+      "ci_high": 101.628,
+      "margin": 14.103
+    },
+    "replans_per_game": {
+      "n": 40,
+      "mean": 17.15,
+      "ci_low": 13.35,
+      "ci_high": 20.95,
+      "margin": 3.8
+    },
+    "replans_per_100_steps": {
+      "n": 40,
+      "mean": 18.364,
+      "ci_low": 16.484,
+      "ci_high": 20.244,
+      "margin": 1.88
+    },
+    "replans_by_cause": {
+      "slip": {
+        "n": 40,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "margin": 0.0
+      },
+      "wind": {
+        "n": 40,
+        "mean": 11.4,
+        "ci_low": 9.06,
+        "ci_high": 13.74,
+        "margin": 2.34
+      },
+      "closure": {
+        "n": 40,
+        "mean": 0.5,
+        "ci_low": 0.249,
+        "ci_high": 0.751,
+        "margin": 0.251
+      },
+      "rival": {
+        "n": 40,
+        "mean": 5.25,
+        "ci_low": 3.552,
+        "ci_high": 6.948,
+        "margin": 1.698
+      }
+    },
+    "slips_per_game": {
+      "n": 40,
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "margin": 0.0
+    },
+    "extra_cost_per_slip": {
+      "n": 0,
+      "mean": null,
+      "ci_low": null,
+      "ci_high": null,
+      "margin": null
+    },
+    "game_moves_per_game": {
+      "n": 40,
+      "mean": 46.325,
+      "ci_low": 31.2,
+      "ci_high": 61.45,
+      "margin": 15.125
+    },
+    "losses_on_a_slip_or_push_step": 0,
+    "window_nodes_per_decision": {
+      "n": 2765,
+      "mean": 59.311,
+      "ci_low": 58.599,
+      "ci_high": 60.023,
+      "margin": 0.712
+    }
+  },
+  "rival_types": {
+    "chaser": {
+      "n_games": 40,
+      "wins": 10,
+      "draws": 12,
+      "losses": 18,
+      "win_rate": 0.25,
+      "win_ci_95": [
+        0.1419,
+        0.4019
+      ],
+      "draw_rate": 0.3,
+      "draw_ci_95": [
+        0.1807,
+        0.4543
+      ],
+      "loss_rate": 0.45,
+      "loss_ci_95": [
+        0.3071,
+        0.6017
+      ],
+      "deliveries": {
+        "n": 40,
+        "mean": 3.575,
+        "ci_low": 3.063,
+        "ci_high": 4.087,
+        "margin": 0.512
+      },
+      "steps": {
+        "n": 40,
+        "mean": 90.375,
+        "ci_low": 75.321,
+        "ci_high": 105.429,
+        "margin": 15.054
+      },
+      "replans_per_game": {
+        "n": 40,
+        "mean": 38.875,
+        "ci_low": 31.888,
+        "ci_high": 45.862,
+        "margin": 6.987
+      },
+      "replans_per_100_steps": {
+        "n": 40,
+        "mean": 43.159,
+        "ci_low": 40.279,
+        "ci_high": 46.038,
+        "margin": 2.88
+      },
+      "replans_by_cause": {
+        "slip": {
+          "n": 40,
+          "mean": 24.85,
+          "ci_low": 20.294,
+          "ci_high": 29.406,
+          "margin": 4.556
+        },
+        "wind": {
+          "n": 40,
+          "mean": 8.425,
+          "ci_low": 6.67,
+          "ci_high": 10.18,
+          "margin": 1.755
+        },
+        "closure": {
+          "n": 40,
+          "mean": 0.6,
+          "ci_low": 0.351,
+          "ci_high": 0.849,
+          "margin": 0.249
+        },
+        "rival": {
+          "n": 40,
+          "mean": 5.0,
+          "ci_low": 3.408,
+          "ci_high": 6.592,
+          "margin": 1.592
+        }
+      },
+      "slips_per_game": {
+        "n": 40,
+        "mean": 24.95,
+        "ci_low": 20.417,
+        "ci_high": 29.483,
+        "margin": 4.533
+      },
+      "extra_cost_per_slip": {
+        "n": 488,
+        "mean": 6.767,
+        "ci_low": 6.39,
+        "ci_high": 7.144,
+        "margin": 0.377
+      },
+      "game_moves_per_game": {
+        "n": 40,
+        "mean": 41.8,
+        "ci_low": 30.723,
+        "ci_high": 52.877,
+        "margin": 11.077
+      },
+      "losses_on_a_slip_or_push_step": 15,
+      "window_nodes_per_decision": {
+        "n": 2451,
+        "mean": 59.633,
+        "ci_low": 58.738,
+        "ci_high": 60.528,
+        "margin": 0.895
+      }
+    },
+    "blocker": {
+      "n_games": 40,
+      "wins": 7,
+      "draws": 13,
+      "losses": 20,
+      "win_rate": 0.175,
+      "win_ci_95": [
+        0.0875,
+        0.3195
+      ],
+      "draw_rate": 0.325,
+      "draw_ci_95": [
+        0.2008,
+        0.4798
+      ],
+      "loss_rate": 0.5,
+      "loss_ci_95": [
+        0.352,
+        0.648
+      ],
+      "deliveries": {
+        "n": 40,
+        "mean": 3.325,
+        "ci_low": 2.826,
+        "ci_high": 3.824,
+        "margin": 0.499
+      },
+      "steps": {
+        "n": 40,
+        "mean": 94.025,
+        "ci_low": 78.189,
+        "ci_high": 109.861,
+        "margin": 15.836
+      },
+      "replans_per_game": {
+        "n": 40,
+        "mean": 41.075,
+        "ci_low": 33.645,
+        "ci_high": 48.505,
+        "margin": 7.43
+      },
+      "replans_per_100_steps": {
+        "n": 40,
+        "mean": 43.719,
+        "ci_low": 40.905,
+        "ci_high": 46.532,
+        "margin": 2.813
+      },
+      "replans_by_cause": {
+        "slip": {
+          "n": 40,
+          "mean": 26.35,
+          "ci_low": 21.402,
+          "ci_high": 31.298,
+          "margin": 4.948
+        },
+        "wind": {
+          "n": 40,
+          "mean": 8.375,
+          "ci_low": 6.689,
+          "ci_high": 10.061,
+          "margin": 1.686
+        },
+        "closure": {
+          "n": 40,
+          "mean": 0.675,
+          "ci_low": 0.41,
+          "ci_high": 0.94,
+          "margin": 0.265
+        },
+        "rival": {
+          "n": 40,
+          "mean": 5.675,
+          "ci_low": 4.126,
+          "ci_high": 7.224,
+          "margin": 1.549
+        }
+      },
+      "slips_per_game": {
+        "n": 40,
+        "mean": 26.525,
+        "ci_low": 21.612,
+        "ci_high": 31.438,
+        "margin": 4.913
+      },
+      "extra_cost_per_slip": {
+        "n": 497,
+        "mean": 6.98,
+        "ci_low": 6.58,
+        "ci_high": 7.381,
+        "margin": 0.401
+      },
+      "game_moves_per_game": {
+        "n": 40,
+        "mean": 45.825,
+        "ci_low": 34.413,
+        "ci_high": 57.237,
+        "margin": 11.412
+      },
+      "losses_on_a_slip_or_push_step": 16,
+      "window_nodes_per_decision": {
+        "n": 2724,
+        "mean": 61.711,
+        "ci_low": 60.879,
+        "ci_high": 62.543,
+        "margin": 0.832
+      }
+    },
+    "interceptor": {
+      "n_games": 40,
+      "wins": 6,
+      "draws": 14,
+      "losses": 20,
+      "win_rate": 0.15,
+      "win_ci_95": [
+        0.0706,
+        0.2907
+      ],
+      "draw_rate": 0.35,
+      "draw_ci_95": [
+        0.2213,
+        0.5049
+      ],
+      "loss_rate": 0.5,
+      "loss_ci_95": [
+        0.352,
+        0.648
+      ],
+      "deliveries": {
+        "n": 40,
+        "mean": 3.25,
+        "ci_low": 2.782,
+        "ci_high": 3.718,
+        "margin": 0.468
+      },
+      "steps": {
+        "n": 40,
+        "mean": 93.525,
+        "ci_low": 77.62,
+        "ci_high": 109.43,
+        "margin": 15.905
+      },
+      "replans_per_game": {
+        "n": 40,
+        "mean": 40.6,
+        "ci_low": 33.273,
+        "ci_high": 47.927,
+        "margin": 7.327
+      },
+      "replans_per_100_steps": {
+        "n": 40,
+        "mean": 43.759,
+        "ci_low": 40.992,
+        "ci_high": 46.526,
+        "margin": 2.767
+      },
+      "replans_by_cause": {
+        "slip": {
+          "n": 40,
+          "mean": 26.1,
+          "ci_low": 21.223,
+          "ci_high": 30.977,
+          "margin": 4.877
+        },
+        "wind": {
+          "n": 40,
+          "mean": 8.525,
+          "ci_low": 6.646,
+          "ci_high": 10.404,
+          "margin": 1.879
+        },
+        "closure": {
+          "n": 40,
+          "mean": 0.55,
+          "ci_low": 0.31,
+          "ci_high": 0.79,
+          "margin": 0.24
+        },
+        "rival": {
+          "n": 40,
+          "mean": 5.425,
+          "ci_low": 4.026,
+          "ci_high": 6.824,
+          "margin": 1.399
+        }
+      },
+      "slips_per_game": {
+        "n": 40,
+        "mean": 26.3,
+        "ci_low": 21.456,
+        "ci_high": 31.144,
+        "margin": 4.844
+      },
+      "extra_cost_per_slip": {
+        "n": 467,
+        "mean": 7.012,
+        "ci_low": 6.597,
+        "ci_high": 7.426,
+        "margin": 0.415
+      },
+      "game_moves_per_game": {
+        "n": 40,
+        "mean": 46.775,
+        "ci_low": 35.312,
+        "ci_high": 58.238,
+        "margin": 11.463
+      },
+      "losses_on_a_slip_or_push_step": 17,
+      "window_nodes_per_decision": {
+        "n": 2775,
+        "mean": 59.514,
+        "ci_low": 58.705,
+        "ci_high": 60.322,
+        "margin": 0.809
+      }
+    }
+  }
+}

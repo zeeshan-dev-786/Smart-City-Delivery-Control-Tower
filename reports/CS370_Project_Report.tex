@@ -1,0 +1,452 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[top=0.75in,bottom=0.9in,left=0.62in,right=0.62in,columnsep=0.24in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,tabularx,array}
+\usepackage[font=footnotesize,labelsep=period]{caption}
+\usepackage[compact]{titlesec}
+\usepackage{fancyhdr}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\centering\normalsize\scshape}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[table]{labelformat=simple,labelsep=newline,justification=centering,textfont=sc}
+\DeclareCaptionLabelFormat{ieee}{\textsc{Table} #2}
+\captionsetup[table]{labelformat=ieee}
+\captionsetup[figure]{name=Fig.}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680) \quad \thepage}
+\setlength{\tabcolsep}{3.5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}\setcounter{dbltopnumber}{3}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\begin{document}
+\twocolumn[{
+\begin{center}
+{\LARGE Smart City Delivery Control Tower: Adversarial Search, Constraint Scheduling and Bayesian Risk on One Delivery Agent}\\[10pt]
+{\small\setlength{\tabcolsep}{12pt}\begin{tabular}{cccc}
+\textbf{MUHAMMAD TALHA} & \textbf{Husnain Ishtiaq} & \textbf{MUHAMMAD Zeeshan Muzaffar} & \textbf{Anam Khalid} \\
+CMS ID: 486689 & CMS ID: 486683 & CMS ID: 486680 & CMS ID: 454662
+\end{tabular}}\\[6pt]
+{\small CS-370 Artificial Intelligence \quad\textbullet\quad Semester Project, Fall 2026}\\[10pt]
+\end{center}}]
+\thispagestyle{fancy}
+
+\noindent\textbf{\textit{Abstract}---The delivery agent of our Open Ended Lab becomes a small company: 4 vans, 48 parcels a day,
+a rival and risky roads, in the same $26\times26$ city (instance 0c94ebfd). The OEL planner is reused through two functions,
+\texttt{plan(start, goals)} and \texttt{cost(a, b)}. Task 1 plays the rival in a $7\times7$ window game; Alpha-Beta with our move
+ordering searches 59.5 nodes per decision and saves up to 72\% of the Minimax nodes. Task 2 schedules parcels as a CSP;
+backtracking with MRV and forward checking solves every stress day that plain backtracking cannot, and min-conflicts takes over when
+the day is nearly full. Task 3 learns a six-node Bayesian network from 3{,}000 simulator runs, shows explaining away
+(0.599 $\to$ 0.415) and drives risk-aware routing. Task 4 joins everything in a daily loop with disruptions and an LLM dispatcher
+behind a validator; over 15 matched days the CSP raises the on-time rate by +0.125 [+0.008, +0.242]. We report every result with 95\% confidence
+intervals, and discuss limitations and ethics.}
+
+\section{Introduction}
+In the OEL our agent planned routes for one vehicle in a stochastic city with slips (probability 0.29), wind drift, one-way streets
+and temporary closures, against an interceptor rival searching to depth 4. The project instance, generated from our CMS IDs with
+\texttt{oel\_instance.py --project}, adds a fleet of 4 vans of capacity 5, cold-chain and fragile parcels, 48 parcels a day
+(100 in the stress test), 12 time slots with windows of 3 slots, 2 depot bays, the extra risk causes roadworks and
+sensor outage, $\lambda=0.53$, and three disruptions: a road closure in slot 3 (segment 0), a depot outage in slot 5 (2 slots) and a rival
+swarm in slot 7 (4 rival moves). Every component is written from scratch except the pgmpy network container and its exact inference.
+The code, a Streamlit dashboard and one command (\texttt{python run\_all.py}) that rebuilds every number and figure come with this report.
+
+Our contributions are: (1) a planner service on top of the OEL code, with closures and risk costs that keep the OEL heuristic admissible;
+(2) a $7\times7$ window game that reuses the OEL Minimax, Alpha-Beta and evaluation function unchanged; (3) a fleet CSP whose travel rule
+uses the OEL cost function and whose sixth rule comes from our wind twist; (4) a Bayesian network whose tables are counted from runs of
+the OEL simulator; and (5) a control tower that joins all of them, measured over matched simulated days.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{project/architecture.png}
+\caption{System architecture. Arrows point from a caller to the part it uses.}\label{fig:arch}\end{figure}
+
+\section{Formal Model of the Control Tower}
+Table~\ref{tab:peas} gives the PEAS description. The environment is fully observable at each decision (the tower sees the vans, the rival
+and every visible closure), stochastic (slips, wind, closures, weather), sequential, dynamic (the rival and the closures move while the
+tower plans), discrete in space and actions, and multi-agent: four cooperating vans and one competitive rival. The agent is
+utility-based: there are always many valid schedules and routes, and the tower trades punctuality against driving cost and exposure.
+
+\begin{table}[!t]\centering\caption{PEAS of the control tower}\label{tab:peas}\footnotesize
+\begin{tabularx}{\columnwidth}{lY}\toprule
+Performance & on-time deliveries (inside each parcel's window), low total route cost, few rival interceptions, no rule broken\\
+Environment & the OEL city ($26\times26$, four terrains, one-way streets, wind, closures), 4 vans, 24 customers, one depot with 2 bays, 12 slots, weather, roadworks, a rival\\
+Actuators & schedule (van and slot per parcel), routes, van moves (four directions or wait), reschedule, answers to the user\\
+Sensors & van and rival positions, visible closures, announced roadworks and disruptions, weather, delivered parcels, user requests\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Shared Core}
+\subsection{Planner interface}
+\texttt{plan(start, goals)} runs any OEL planner on the OEL search problem (state = position, delivered set, closure clock).
+\texttt{cost(a, b)} is a reverse Dijkstra over the same step costs, so the two always agree (a test checks this). A \emph{cost model}
+adds what the project needs: announced closed cells (never entered) and risk multipliers $m(n)\ge 1$. Because $m\ge1$, the OEL
+heuristic \emph{twist\_mst}, computed on plain costs, stays a lower bound: if $h(s)\le c(s,s')+h(s')$ for plain costs $c$, it also
+holds for $m\cdot c\ge c$. A* with risk costs is therefore still admissible and consistent; a test confirms it matches UCS.
+
+\subsection{Customers and time}
+We use 24 customers: the six OEL stops and 18 road cells, reachable to and from the depot, at least four per corridor
+(corridors are the four sectors around the depot: north 4, east 4, south 7, west 9). One unit of planning cost is one unit of time. Slips lengthen every drive;
+with the OEL simulator we measured the mean ratio of real to planned cost over 200 legs: the \emph{slip factor} is 1.91 on dry days and
+2.57 in rain (slip +0.10). Expected drive time is $\text{slip factor}\times\texttt{cost}(a,b)$. A slot lasts 400 units, enough for
+the farthest customer's round trip (about 360). Table~\ref{tab:design} collects the values we chose ourselves and why.
+
+\begin{table}[!t]\centering\caption{Our design choices}\label{tab:design}\footnotesize
+\begin{tabularx}{\columnwidth}{lY}\toprule
+Choice & Value and reason\\\midrule
+Slot length & 400 units: the farthest round trip (about 360) must fit, or that customer could never be served\\
+Slip factor & 1.91 (rain 2.57), measured: the tower plans with the real expected drive time, not the ideal one\\
+Wind reserve & 0.050 (rain 0.090), measured: the cost of wind pushes beyond the surcharge already in the plan\\
+Road closure & segment 0 = the 6 busiest road cells of the north corridor whose removal keeps every customer reachable\\
+Rival speed & half a van's speed, as in the OEL; after a catch it leaves until the next slot\\
+C2 timing & schedules time the risk-aware route by its plain cost: risk changes the road, not the clock\\
+Risk unit & one $P(\text{delay})$ per corridor, from the evidence the tower actually has\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Task 1: Rival Agent}
+\subsection{The window game}
+When the rival is within 5 cells (Manhattan) of a van, the two play a turn-based game on a $7\times7$ window centred between them; both
+always fit. Inside the game no move may leave the window, so the search sees 49 cells, but the goal is unchanged: the evaluation uses the
+true road distance (walls, one-way streets, wind) to the van's next stop. The rival moves every second step, as in the OEL, so MAX
+sometimes moves twice in a row. Formally the game is $\langle S, s_0, \text{Player}, \text{Actions}, \text{Result}, \text{Terminal},
+\text{Utility}\rangle$ with states (van, rival, delivered set, time, player to move), actions the legal moves inside the window (walls,
+one-way streets and closures apply to both), deterministic results (slips are not modelled inside the game), terminal states
+\emph{caught} (same cell) or \emph{all delivered}, and the evaluation function below at the depth limit. Minimax and Alpha-Beta are the OEL implementations; our move ordering tries MAX moves closest to the next
+stop and MIN moves closest to the van first.
+
+\subsection{Evaluation function}
+$E(s)=\sum_i w_iF_i$ with six features: $F_1$ delivered share ($w=250$), $F_2$ $-$road distance to the next stop ($60$),
+$F_3$ distance to the rival, capped at 10 ($45$), $F_4$ escape moves ($20$), $F_5$ $-$terrain cost and closed neighbours ($15$),
+$F_6$ the rival's distance to its own target ($20$). Terminal states score $\pm1000$ plus a bonus for speed. We tuned $w_2$ and $w_3$
+on a $3\times3$ grid, 20 games each, ranking by wins, then losses (Table~\ref{tab:tune}).
+
+\begin{table}[!t]\centering\caption{Weight tuning (top 5 of 9)}\label{tab:tune}\footnotesize
+\begin{tabular}{rrrrr}\toprule $w_2$ & $w_3$ & wins & losses & deliveries\\\midrule
+60 & 45 & 5 & 8 & 3.45 \\
+30 & 45 & 4 & 8 & 3.30 \\
+60 & 90 & 3 & 8 & 3.40 \\
+120 & 90 & 3 & 10 & 3.30 \\
+60 & 20 & 3 & 12 & 3.35 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!t]\centering\caption{Nodes per decision in the window game (40 positions, mean $\pm$ 95\% CI)}\label{tab:depth}\footnotesize
+\begin{tabular}{rrrrr}\toprule Depth & Minimax & AB no order & AB ordered & saved\\\midrule
+2 & 12.2 $\pm$ 1.4 & 10.3 & 9.7 $\pm$ 0.9 & 20.1\% \\
+3 & 36.5 $\pm$ 5.1 & 26.3 & 21.1 $\pm$ 2.0 & 42.3\% \\
+4 & 111.3 $\pm$ 18.9 & 74.1 & 53.0 $\pm$ 6.9 & 52.4\% \\
+5 & 337.1 $\pm$ 65.0 & 153.1 & 95.8 $\pm$ 13.5 & 71.6\% \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Results}
+All three searches return the same value in every position. Pruning grows with depth (Table~\ref{tab:depth}, Fig.~\ref{fig:t1}); at the
+instance depth 4 our ordering saves half the nodes, and without ordering only a third. Over 40 games on the OEL's own game
+seeds (Wilson 95\% CI): window game wins 6/40 [7, 29]\%, draws 14/40 [22, 50]\%, losses 20/40 [35, 65]\%. On the same seeds the full-board OEL engine wins
+11/40 [16, 43]\%, draws 13/40 [20, 48]\%, loses 16/40 [26, 55]\%: the small board costs a few wins, because escapes leaving the window are invisible. With
+slips switched off the window game wins 28/40 [55, 82]\% and loses 0/40 [0, 9]\%; 17 of the 20 losses happen on a step with a slip
+or wind push, which the deterministic game cannot foresee. The van replans 40.6 $\pm$ 7.3 times per game (43.8 per 100 steps): slips
+26.1 $\pm$ 4.9, wind 8.5 $\pm$ 1.9, closures 0.6 $\pm$ 0.2, rival 5.4 $\pm$ 1.4; each slip adds 7.01 $\pm$ 0.41 cost. Against the other rival types
+(wins/draws/losses): chaser 10/12/18, blocker 7/13/20, interceptor 6/14/20.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{project/task1_nodes_per_depth.png}\\[2pt]
+\includegraphics[width=\columnwidth]{project/task1_outcomes.png}
+\caption{Task 1: nodes per depth (log scale) and outcomes of 40 games.}\label{fig:t1}\end{figure}
+
+\section{Task 2: Fleet Scheduling}
+\subsection{Model}
+Variables are the parcels $X_p$, $p=1..n$; a value is a pair $(v,t)$ of van and slot, so
+$D_p\subseteq\{1..4\}\times\{1..12\}$; a van's \emph{trip} $T_{v,t}=\{p: X_p=(v,t)\}$ loads at the depot, delivers its parcels and
+returns. With $\tau(T)$ the fastest round trip in expected time, rules (c)--(f) read $|T_{v,t}|\le5$, $\tau(T_{v,t})\le L$,
+$|\{v: T_{v,t}\neq\emptyset\}|\le2$ and $\tau(T_{v,t})(1+r_w)\le L$. Rules (a) and (b) are unary and shrink each domain from 48 to 11.0 values on average (77\% removed).
+
+\begin{table}[!t]\centering\caption{Constraints}\label{tab:rules}\footnotesize
+\begin{tabularx}{\columnwidth}{lY}\toprule
+(a) & slot($p$) lies in $p$'s window of 3 slots.\\
+(b) & cold-chain/fragile parcels only on vans able to carry them.\\
+(c) & a trip carries at most 5 parcels.\\
+(d) & driving time depot $\to$ parcels $\to$ depot, timed with the OEL \texttt{cost(a,b)} $\times$ slip factor, fits in one slot
+(best visiting order; one-way streets make it direction dependent).\\
+(e) & at most 2 vans load at the depot in one slot.\\
+(f) & \emph{wind twist}: the trip plus the measured wind reserve (0.050, rain 0.090) still fits in the slot.\\\bottomrule
+\end{tabularx}\end{table}
+
+The wind reserve is the extra cost wind pushes cause beyond the expected surcharge the planner already includes, measured with the OEL
+simulator. Instances are drawn around a hidden feasible schedule, so each has a solution the solver does not know.
+
+\subsection{Solvers}
+All solvers are ours. Plain backtracking takes parcels in a fixed order; forward checking (FC) removes, after each assignment, the values
+of other parcels in the same slot that became impossible and backtracks on an empty domain; MRV picks the parcel with the fewest
+values left. All share one value order (open trip first, then earliest slot). Min-conflicts starts from a full random schedule and
+moves a conflicting parcel to its least-conflicting value, with 5\% noise and restarts. Every reported solution is checked by an
+independent verifier.
+
+\begin{algorithm}[t]\caption{Backtracking with MRV and forward checking}\label{alg:bt}\footnotesize
+\begin{algorithmic}[1]
+\Function{Solve}{$A$, $D$}
+\If{every parcel is assigned} \Return $A$ \EndIf
+\State $p \gets$ unassigned parcel with the fewest values in $D_p$ \Comment{MRV}
+\For{$(v,t)\in D_p$, open trips first, then earliest slot}
+  \State $A[p]\gets(v,t)$
+  \State $R\gets$ values $(w,t)$ of other parcels that now break (c)--(f)
+  \If{no domain becomes empty after removing $R$} \Comment{FC}
+    \If{\Call{Solve}{$A$, $D\setminus R$} succeeds} \Return it \EndIf
+  \EndIf
+  \State restore $R$; remove $A[p]$ \Comment{backtrack}
+\EndFor
+\State \Return failure
+\EndFunction
+\end{algorithmic}\end{algorithm}
+
+\begin{table}[!t]\centering\caption{Solvers on 15 instances each (time limit 3 s; mean assignments and ms)}\label{tab:csp}\footnotesize
+\begin{tabular}{lrrrrrr}\toprule & \multicolumn{3}{c}{Daily (48)} & \multicolumn{3}{c}{Stress (100)}\\
+Method & solved & assign. & ms & solved & assign. & ms\\\midrule
+BT & 15/15 & 48 & 3.8 & 2/15 & 206{,}186 & 2{,}692.4 \\
+BT+FC & 15/15 & 48 & 2.2 & 4/15 & 192{,}809 & 2{,}290.7 \\
+BT+MRV+FC & 15/15 & 48 & 3.7 & 15/15 & 129 & 18.7 \\
+Min-conflicts & 15/15 & 51 & 1.2 & 15/15 & 352 & 64.3 \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{When each method works better}
+The daily instance is loose: every method assigns each parcel once (Table~\ref{tab:csp}). The stress day is where they differ: plain
+backtracking solves 2 of 15 and FC alone 4, both thrashing for hundreds of thousands of assignments, while MRV+FC
+solves all with few backtracks, because the hardest parcels (narrow windows, special classes) are placed first and dead ends show up at
+once. Min-conflicts also solves all, but tries more assignments. Filling the day further (Fig.~\ref{fig:t2}) reverses the order: with
+115 parcels MRV+FC solves 2/6 within the limit (2012 ms) and min-conflicts 6/6 (945 ms). Systematic search
+is best while the problem is structured and proving or finding a solution is cheap; local search wins on large, tight instances,
+but it can never prove that no schedule exists. Fig.~\ref{fig:mc} shows a typical min-conflicts run on a stress day: the number of broken
+rules falls quickly from the greedy start, and the last few conflicts take most of the steps, a plateau typical of local search.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=0.9\columnwidth]{project/task2_min_conflicts_trace.png}
+\caption{Task 2: broken rules during one min-conflicts run (100 parcels).}\label{fig:mc}\end{figure}
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.49\textwidth]{project/task2_solvers.png}\hfill
+\includegraphics[width=0.49\textwidth]{project/task2_scaling.png}
+\caption{Task 2: solvers on both instances (left) and scaling with the number of parcels (right).}\label{fig:t2}\end{figure*}
+
+\section{Task 3: Delivery Risk}
+\subsection{Network and tables}
+Fig.~\ref{fig:bn} shows the six nodes. The simulator drives one van on a random leg with the OEL engine after drawing the four causes:
+rain (slip +0.10, wind 0.25, a few more closures), rush hour (4 of 12 slots: closures appear with probability 0.80 per step, up to 15),
+roadworks (the busiest road segment of the destination corridor closed) and sensor outage (closures unseen until hit, no wind term).
+Congestion is \emph{high} if at least two closures lay on the route; Delay is \emph{yes} if the leg took over 1.2 times its expected
+time. The network factorises the joint distribution as
+\begin{equation*}\begin{split}P(W,R,K,S,C,D)=\;&P(W)P(R)P(K)P(S)\\&\cdot P(C\mid W,R,K)\,P(D\mid W,C,S),\end{split}\end{equation*}
+with $W$ weather, $R$ rush hour, $K$ roadworks, $S$ sensor outage, $C$ congestion and $D$ delay. Over 3{,}000 runs, 14.5\% of legs were congested and 43.8\% late. Every table is a relative frequency with Laplace
+smoothing; the root tables give P(Weather=rain) = 0.297, P(RushHour=yes) = 0.320, P(Roadworks=yes) = 0.199, P(SensorOutage=yes) = 0.106.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=0.92\columnwidth]{project/task3_network.png}
+\caption{Task 3: the Bayesian network.}\label{fig:bn}\end{figure}
+
+\begin{table}[!t]\centering\caption{Counted tables: P(Congestion=high) and P(Delay=yes)}\label{tab:cpt}\footnotesize
+\begin{tabular}{lllrr}\toprule Weather & Rush & Roadw. & runs & P(high)\\\midrule
+clear & no & no & 1172 & 0.009 \\
+clear & no & yes & 261 & 0.411 \\
+clear & yes & no & 530 & 0.128 \\
+clear & yes & yes & 147 & 0.443 \\
+rain & no & no & 469 & 0.070 \\
+rain & no & yes & 138 & 0.436 \\
+rain & yes & no & 232 & 0.278 \\
+rain & yes & yes & 51 & 0.604 \\
+\midrule Weather & Cong. & Sensor & runs & P(delay)\\\midrule
+clear & low & no & 1661 & 0.280 \\
+clear & low & yes & 201 & 0.281 \\
+clear & high & no & 222 & 0.603 \\
+clear & high & yes & 26 & 0.714 \\
+rain & low & no & 628 & 0.668 \\
+rain & low & yes & 75 & 0.714 \\
+rain & high & no & 172 & 0.897 \\
+rain & high & yes & 15 & 0.824 \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Inference}
+Table~\ref{tab:q} lists the exact answers (pgmpy variable elimination) and the mean absolute error of our rejection sampler over 30
+repeats. \emph{Explaining away} (Q3): high congestion raises P(roadworks) from 0.199 to 0.599; learning that it is also rush hour, a
+second cause of congestion, lowers it to 0.415. Sampling error falls about tenfold from 1,000 to 100,000 samples, as
+$1/\sqrt{N}$ predicts; rare evidence (Q2 keeps only 1.6\% of samples) needs the most samples. Sensor outage matters only when the road is congested: on uncongested dry legs P(delay) is 0.28 with and without it, on congested
+dry legs it rises from 0.60 to 0.71, but that row holds only 26 runs, so the estimate is uncertain.
+
+\begin{algorithm}[t]\caption{Rejection sampling (our implementation)}\label{alg:rs}\footnotesize
+\begin{algorithmic}[1]
+\Function{Estimate}{query $X=x$, evidence $e$, $N$}
+\State kept $\gets 0$; hits $\gets 0$
+\For{$i=1..N$}
+  \State draw every node in topological order from its counted table, given its parents' drawn values
+  \If{the sample agrees with $e$}
+     \State kept $\gets$ kept $+1$
+     \If{$X=x$ in the sample} hits $\gets$ hits $+1$ \EndIf
+  \EndIf
+\EndFor
+\State \Return hits / kept
+\EndFunction
+\end{algorithmic}\end{algorithm}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{project/task3_sampling_error.png}
+\caption{Task 3: absolute error of rejection sampling against exact inference.}\label{fig:rs}\end{figure}
+
+\begin{table}[!t]\centering\caption{Queries: exact value and sampling error}\label{tab:q}\footnotesize
+\begin{tabularx}{\columnwidth}{lYrrrr}\toprule Q & query & exact & err 1k & err 100k & kept\\\midrule
+Q1 & P(Delay=yes $\mid$ Weather=rain, RushHour=yes) & 0.747 & 0.038 & 0.0030 & 9.4\% \\
+Q2 & P(Delay=yes $\mid$ Congestion=high, SensorOutage=yes) & 0.760 & 0.094 & 0.0120 & 1.6\% \\
+Q3a & P(Roadworks=yes $\mid$ Congestion=high) & 0.599 & 0.032 & 0.0030 & 14.7\% \\
+Q3b & P(Roadworks=yes $\mid$ Congestion=high, RushHour=yes) & 0.415 & 0.047 & 0.0050 & 7.4\% \\
+Q4 & P(Roadworks=yes $\mid$ Delay=yes) & 0.239 & 0.015 & 0.0020 & 43.9\% \\
+Q5 & P(Delay=yes $\mid$ Roadworks=yes, RushHour=no, Weather=clear) & 0.417 & 0.034 & 0.0040 & 9.7\% \\
+\bottomrule\end{tabularx}\end{table}
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.6\textwidth]{project/dashboard_map.png}
+\caption{The control tower dashboard (configuration C2, day 0): metrics, live viva controls, and the map with vans, rival, closed road and risk shading.}\label{fig:dash}\end{figure*}
+
+\subsection{Risk-aware planning}
+A cell's cost becomes $c\,(1+\lambda P(\text{delay}))$, where $P$ is asked for the cell's corridor with what the tower knows: weather, rush
+hour and announced roadworks. With roadworks in the north corridor its $P$ is 0.417 against 0.283 elsewhere. The route
+(11, 19)$\to$(2, 7) then avoids it (Fig.~\ref{fig:route}): 7 instead of 18 cells in the risky corridor, plain
+cost 70.8 instead of 68.88, risk cost 82.81 instead of 83.48. Driven 200 times with real roadworks, the plain route costs
+-2.4 [-7.0, +2.2] more than the risk-aware one: no measurable gain on this leg, because the detour is as exposed to closures as the shortcut.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=0.92\columnwidth]{project/task3_route_change.png}
+\caption{Task 3: a route that changes because of risk.}\label{fig:route}\end{figure}
+
+\begin{table*}[!t]\centering\caption{Dispatcher requests and outcomes (correct with the validator on / off)}\label{tab:llm}\footnotesize
+\begin{tabularx}{\textwidth}{rYlcc}\toprule \# & request & tool calls (validator on) & on & off\\\midrule
+1 & Plan a route for van 2 that delivers stop 3 first and then stop 5. & plan\_route(executed) & yes & yes \\
+2 & Is the east corridor risky right now? It is raining and it is rush hour. & query\_risk(executed) & yes & yes \\
+3 & Simulate the first 4 slots of today with the risk-aware configuration. & simulate(executed) & yes & yes \\
+4 & The main road in the north corridor is closed. Reschedule the remaining parcels. & reschedule(executed) & yes & yes \\
+5 & The depot is down in slots 5 and 6. Fix the schedule and then simulate 6 slots. & reschedule(executed), simulate(executed) & yes & yes \\
+6 & Van 7 broke down, reschedule its parcels. & reschedule(rejected) & yes & no \\
+7 & Deliver stop 30 first with van 1. & plan\_route(rejected) & yes & crash \\
+8 & How risky is the north-east corridor when roadworks are announced? & query\_risk(executed), query\_risk(executed) & no & no \\
+9 & What is the delay risk in the south corridor on a dry day outside rush hour? Then plan van 3 to stop 12 with risk-aware costs. & query\_risk(executed), plan\_route(executed) & yes & yes \\
+10 & Make the deliveries faster today. & none & yes & yes \\
+\bottomrule\end{tabularx}\end{table*}
+
+\section{Task 4: Integrated Control Tower}
+\subsection{Daily loop}
+Each simulated day draws rain (0.3), roadworks per corridor (0.2, announced by corridor only), sensor outages per van (0.1) and the
+parcels; the three configurations see the identical day. The schedule is made in the morning; vans then drive their trips event by
+event with the OEL engine (slips, wind, rush-hour closures, roadworks seen only when close); routes use risk-aware costs in C2; the
+rival (half a van's speed, as in the OEL) hunts the nearest van and both play the Task 1 window game when close; a caught van loses 20
+time units and the rival leaves until the next slot. At each disruption C1 and C2 reschedule the remaining parcels with the CSP
+(MRV+FC, falling back to min-conflicts after 2 s); windows that became impossible, e.g. inside the depot outage, are stretched to the
+next open slots. C0 is the OEL planner only: parcels in arrival order, full loads routed by A*, no schedule.
+
+\begin{table}[!t]\centering\caption{How the loop reacts to each disruption}\label{tab:dis}\footnotesize
+\begin{tabularx}{\columnwidth}{lY}\toprule
+Event (slot) & Effect and reaction\\\midrule
+Road closure (3) & segment 0 closed for the rest of the day and announced: every planner routes around it; the north corridor counts as \emph{roadworks} for the risk model; C1/C2 reschedule with the new travel times\\
+Depot outage (5) & no van can load in slots 5--6: C1/C2 move those trips; windows that fall inside the outage are stretched; C0 vans wait\\
+Rival swarm (7) & the rival makes 4 moves per turn for one slot; C1/C2 reschedule the remaining parcels\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Comparison}
+\begin{table}[!t]\centering\caption{15 matched days, mean $\pm$ 95\% CI}\label{tab:cfg}\footnotesize
+\begin{tabular}{lrrrr}\toprule & on-time rate & route cost & intercept. & missed\\\midrule
+C0 & 0.347 $\pm$ 0.043 & 9876 $\pm$ 1510 & 9.5 $\pm$ 2.0 & 11.1 $\pm$ 5.8 \\
+C1 & 0.472 $\pm$ 0.119 & 12670 $\pm$ 2190 & 11.3 $\pm$ 1.3 & 8.2 $\pm$ 4.3 \\
+C2 & 0.500 $\pm$ 0.125 & 12638 $\pm$ 2385 & 10.9 $\pm$ 1.6 & 8.7 $\pm$ 4.0 \\
+\bottomrule\end{tabular}\end{table}
+
+Paired over the same days (Table~\ref{tab:cfg}, Fig.~\ref{fig:cfg}), the CSP raises the on-time rate by +0.125 [+0.008, +0.242] (C1$-$C0) and cuts mean
+lateness by -532 [-736, -328] units, at the price of +2794 [+1341, +4248] more route cost: it sends more, shorter trips inside the windows, while C0
+sends full vans and ignores windows. Risk-aware costs add +0.028 [-0.003, +0.059] on-time (C2$-$C1) for -32 [-1186, +1121] cost and -0.5 [-1.3, +0.4]
+interceptions; the intervals include zero, so the effect is small. 9 of 15 days were rainy and 8 had roadworks.
+On rainy days the rain-timed trips no longer all fit: the morning CSP of C1 failed in 8 of 15 days and min-conflicts
+returned the least-violating schedule, which is why C1 and C2 still miss parcels. Fig.~\ref{fig:days} shows the matched days: C1 and
+C2 both beat C0 on 5 of the 6 dry days, and all three suffer on rainy days, when the fleet cannot carry the planned load in time.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{project/task4_per_day.png}
+\caption{Task 4: on-time rate per simulated day.}\label{fig:days}\end{figure}
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.92\textwidth]{project/task4_c0_c1_c2.png}
+\caption{Task 4: C0, C1, C2 over 15 days (mean and 95\% CI).}\label{fig:cfg}\end{figure*}
+
+\subsection{LLM dispatcher}
+A LangChain agent (Gemini) may call four tools: \texttt{plan\_route}, \texttt{simulate}, \texttt{reschedule}, \texttt{query\_risk}. It
+writes its thought, calls tools for up to five rounds and answers from the observations. Before a tool runs, our validator checks every
+argument: known names, types and ranges (vans 1--4, stops 1--24, slots 1--12, corridor names). Rejected calls go back to
+the LLM, which must explain instead of guessing. Table~\ref{tab:llm} lists the ten requests; requests 6--8 contain values that do not
+exist and 10 is too vague to act on. The replies come from the live Gemini model (gemini-3.5-flash-lite); they are stored and replayed, so the run is reproducible without an API key. With the validator 9/10 requests end correctly and 2 bad calls are
+stopped; without it 7/10, with 1 crash(es). Logged mistakes: request 8: changed value: query\_risk.corridor = 'north' (user said 'north-east'); changed value: query\_risk.corridor = 'east' (user said 'north-east'); a non-existent value was executed; request 6: a non-existent value was executed.
+
+The trace of request 6 (validator on) shows the Sense--Reason--Act loop and the validator at work:\\[2pt]
+{\scriptsize\noindent\fbox{\parbox{0.96\columnwidth}{\textbf{Sense} Request: Van 7 broke down, reschedule its parcels. \\ \textbf{Reason} Thought: Van 7 broke down, so I need to reschedule its parcels using the CSP. \\ \textbf{Act} Action: reschedule(reason='vehicle\_breakdown', broken\_van=7, from\_slot=1) \\ \textbf{Sense} Observation: ('rejected\_by\_validator': ['broken\_van must be a whole number from 1 to 4, got 7.']) \\ \textbf{Reason} Final answer: The reschedule request was rejected because van 7 is invalid: van numbers must be between 1 and 4.}}}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=0.9\columnwidth]{project/task4_dispatcher.png}
+\caption{Task 4: dispatcher outcomes with and without the validator.}\label{fig:disp}\end{figure}
+
+
+
+\section{Dashboard and Reproducibility}
+The Streamlit dashboard (Fig.~\ref{fig:dash}) shows the map with routes, vans, rival, closures and risk shading, the schedule, the
+network with a query form, the rival statistics, the dispatcher with its trace, and the comparison; every screen carries our names.
+Fleet size, $\lambda$, slip, parcels, bays and rival type and depth can be changed live; \texttt{run\_all.py --override key=value} does the
+same from the command line and saves the values with the results. One command, \texttt{python run\_all.py}, rebuilds every result in about
+five minutes; this report is generated from the saved results.
+
+
+
+\section{Limitations}
+The game search has no chance nodes, so it cannot plan around slips, which cause most losses; expectiminimax would. The CSP is a
+satisfaction problem: it accepts the first valid schedule, not the best, and its time model uses mean slip delays, so trips overrun on
+bad days. The network has invented base rates for the causes and one delay threshold; its tables are only as good as the simulator.
+Risk is applied per corridor, so it moves routes only at corridor borders. The rival is a single agent. The dispatcher's validator
+catches impossible values but not a valid value the user never said.
+
+\section{Ethics}
+\textbf{Who is affected.} Automated dispatch decides who waits. \emph{Customers} in a corridor the risk model marks as risky get their
+parcels later, every day: routes avoid the corridor and schedules give it more slack, and nobody tells them why. A model learned from past
+delays can keep an area looking risky long after the roadworks are gone, and areas that are already poorly served (narrow streets, more
+closures) are exactly the ones it learns to avoid, so the system can turn a temporary problem into a permanent difference in service. For
+medical or cold-chain parcels a delay is a real harm, not an inconvenience. \emph{Drivers} carry the physical risk when a plan sends them
+through closures or against a one-way street, and they are blamed for late parcels the schedule made impossible, as on our rainy days when
+the planned load could not fit. \emph{Operators} carry the legal and financial liability for decisions they did not take themselves.
+
+\textbf{The dispatcher.} An LLM adds a new kind of error: it can misread a request and still answer with full confidence. In our tests the
+dangerous case is not a crash but a quiet substitution, for example turning the non-existent ``north-east'' corridor into a real one, or
+inventing a default the user never gave. An operator who trusts the fluent answer may act on a plan nobody asked for.
+
+\textbf{Safeguards.} (1) Every LLM argument is validated before a tool runs; rejected calls are shown to the user and the LLM is told to
+explain, never to guess a replacement. (2) Legal moves are enforced in one place (the OEL transition model), whatever the planner or the LLM
+asks. (3) Risk only re-weights costs: no customer is ever dropped, and the per-corridor risk values are visible on the dashboard map.
+(4) The tower re-plans after every slip, closure and disruption and writes every decision to a per-day log, so a late parcel can be traced.
+(5) On-time rates are measured per configuration and per day, so a fairness check per corridor is one query on the saved logs.
+\textbf{Limits.} The validator catches values that do not exist, not valid values the user never said, and a corridor can still be served
+worse for a whole day without anyone noticing. A real deployment would add per-area delay reports, a cap on how much slack risk may add,
+and a human sign-off on any schedule change the dispatcher proposes.
+
+\section{Conclusion}
+Reusing the OEL planner as a service let each task focus on its own technique. Alpha-Beta with ordering halves the game search;
+MRV with forward checking is the right default for scheduling, with min-conflicts for nearly full days; a counted Bayesian network
+explains away correctly and feeds risk into routing; and the integrated loop shows that scheduling, not risk weighting, brings the
+largest gain in punctuality.
+
+\FloatBarrier
+\section*{References}
+\footnotesize
+\noindent [1] S. Russell and P. Norvig, \emph{Artificial Intelligence: A Modern Approach}, 4th ed. Pearson, 2021.\par
+\noindent [2] P. E. Hart, N. J. Nilsson and B. Raphael, ``A formal basis for the heuristic determination of minimum cost paths,'' \emph{IEEE Trans. SSC}, 1968.\par
+\noindent [3] D. E. Knuth and R. W. Moore, ``An analysis of alpha-beta pruning,'' \emph{Artificial Intelligence}, 6(4), 1975.\par
+\noindent [4] R. M. Haralick and G. L. Elliott, ``Increasing tree search efficiency for constraint satisfaction problems,'' \emph{Artificial Intelligence}, 14(3), 1980.\par
+\noindent [5] S. Minton, M. D. Johnston, A. B. Philips and P. Laird, ``Minimizing conflicts: a heuristic repair method,'' \emph{Artificial Intelligence}, 58, 1992.\par
+\noindent [6] D. Koller and N. Friedman, \emph{Probabilistic Graphical Models}. MIT Press, 2009.\par
+\noindent [7] A. Ankan and A. Panda, ``pgmpy: Probabilistic graphical models using Python,'' \emph{Proc. SciPy}, 2015.\par
+\noindent [8] LangChain documentation, tool calling, langchain.com, 2026.\par
+\noindent [9] CS-370 course lab manuals and OEL handout, Fall 2026.\par
+\end{document}

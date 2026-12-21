@@ -1,0 +1,48 @@
+{
+  "instance_id": "0c94ebfd",
+  "grid_size": 26,
+  "terrain_cost": {
+    "road": 2,
+    "grass": 4,
+    "mud": 6,
+    "ford": 9
+  },
+  "obstacle_density": 0.186,
+  "start": [
+    11,
+    19
+  ],
+  "delivery_stops": [
+    [
+      2,
+      7
+    ],
+    [
+      18,
+      24
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      11,
+      20
+    ],
+    [
+      15,
+      23
+    ],
+    [
+      2,
+      18
+    ]
+  ],
+  "adversary": "interceptor",
+  "slip_probability": 0.29,
+  "adversary_search_depth": 4,
+  "twists": [
+    "wind_drift",
+    "one_way_streets"
+  ]
+}

@@ -1,0 +1,15 @@
+{"stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)", "config": "C0", "seed": 497725}
+{"t": 800.0, "slot": 3, "event": "road_closure", "corridor": 0, "cells": [[10, 19], [4, 18], [6, 19], [7, 19], [8, 19], [2, 11]]}
+{"t": 1345.0, "slot": 4, "event": "interception", "van": 3, "cell": [12, 14]}
+{"t": 1600.0, "slot": 5, "event": "depot_outage", "slots": [5, 6]}
+{"t": 1686.0, "slot": 5, "event": "interception", "van": 4, "cell": [5, 18]}
+{"t": 2100.0, "slot": 6, "event": "interception", "van": 3, "cell": [16, 12]}
+{"t": 2400.0, "slot": 7, "event": "rival_swarm", "moves_per_tick": 4}
+{"t": 2420.0, "slot": 7, "event": "interception", "van": 4, "cell": [4, 17]}
+{"t": 2900.0, "slot": 8, "event": "interception", "van": 3, "cell": [16, 12]}
+{"t": 3248.0, "slot": 9, "event": "interception", "van": 2, "cell": [1, 15]}
+{"t": 3800.0, "slot": 10, "event": "interception", "van": 2, "cell": [14, 10]}
+{"t": 4544.0, "slot": 12, "event": "interception", "van": 3, "cell": [12, 14]}
+{"t": 4902.0, "slot": 13, "event": "interception", "van": 4, "cell": [6, 13]}
+{"t": 5378.0, "slot": 14, "event": "interception", "van": 4, "cell": [14, 10]}
+{"summary": {"on_time_rate": 0.4375, "total_cost": 9719.5, "interceptions": 10, "missed": 8, "mean_lateness": 895.79}}

@@ -1,0 +1,256 @@
+{
+  "stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)",
+  "heuristic_ablation_30_scenarios": {
+    "twist_mst": {
+      "variant": "full heuristic",
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 237.433,
+        "ci_low": 164.133,
+        "ci_high": 310.733,
+        "margin": 73.3
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 87.211,
+        "ci_low": 77.172,
+        "ci_high": 97.249,
+        "margin": 10.038
+      },
+      "cost": {
+        "n": 30,
+        "mean": 237.633,
+        "ci_low": 221.185,
+        "ci_high": 254.082,
+        "margin": 16.448
+      },
+      "full_heuristic_saves_pct": 0.0
+    },
+    "nearest_road": {
+      "variant": "without the MST",
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 2586.967,
+        "ci_low": 2215.221,
+        "ci_high": 2958.712,
+        "margin": 371.746
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 287.026,
+        "ci_low": 255.34,
+        "ci_high": 318.712,
+        "margin": 31.686
+      },
+      "cost": {
+        "n": 30,
+        "mean": 237.633,
+        "ci_low": 221.185,
+        "ci_high": 254.082,
+        "margin": 16.448
+      },
+      "full_heuristic_saves_pct": 90.82
+    },
+    "manhattan_mst": {
+      "variant": "without road distances",
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 2343.867,
+        "ci_low": 1943.875,
+        "ci_high": 2743.858,
+        "margin": 399.992
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 225.817,
+        "ci_low": 183.525,
+        "ci_high": 268.109,
+        "margin": 42.292
+      },
+      "cost": {
+        "n": 30,
+        "mean": 237.633,
+        "ci_low": 221.185,
+        "ci_high": 254.082,
+        "margin": 16.448
+      },
+      "full_heuristic_saves_pct": 89.87
+    },
+    "manhattan_min": {
+      "variant": "without both",
+      "nodes_expanded": {
+        "n": 30,
+        "mean": 3617.5,
+        "ci_low": 3162.599,
+        "ci_high": 4072.401,
+        "margin": 454.901
+      },
+      "runtime_ms": {
+        "n": 30,
+        "mean": 300.161,
+        "ci_low": 255.815,
+        "ci_high": 344.507,
+        "margin": 44.346
+      },
+      "cost": {
+        "n": 30,
+        "mean": 237.633,
+        "ci_low": 221.185,
+        "ci_high": 254.082,
+        "margin": 16.448
+      },
+      "full_heuristic_saves_pct": 93.44
+    }
+  },
+  "twist_ablation_30_runs": {
+    "all twists on": {
+      "completed": 30,
+      "cost": {
+        "n": 30,
+        "mean": 404.35,
+        "ci_low": 369.068,
+        "ci_high": 439.632,
+        "margin": 35.282
+      },
+      "steps": {
+        "n": 30,
+        "mean": 104.1,
+        "ci_low": 93.948,
+        "ci_high": 114.252,
+        "margin": 10.152
+      },
+      "closure_replans": {
+        "n": 30,
+        "mean": 1.2,
+        "ci_low": 0.706,
+        "ci_high": 1.694,
+        "margin": 0.494
+      }
+    },
+    "planner ignores wind": {
+      "completed": 30,
+      "cost": {
+        "n": 30,
+        "mean": 402.65,
+        "ci_low": 364.655,
+        "ci_high": 440.645,
+        "margin": 37.995
+      },
+      "steps": {
+        "n": 30,
+        "mean": 103.233,
+        "ci_low": 92.921,
+        "ci_high": 113.546,
+        "margin": 10.313
+      },
+      "closure_replans": {
+        "n": 30,
+        "mean": 1.167,
+        "ci_low": 0.666,
+        "ci_high": 1.667,
+        "margin": 0.501
+      }
+    },
+    "wind off": {
+      "completed": 30,
+      "cost": {
+        "n": 30,
+        "mean": 313.633,
+        "ci_low": 291.428,
+        "ci_high": 335.838,
+        "margin": 22.205
+      },
+      "steps": {
+        "n": 30,
+        "mean": 85.567,
+        "ci_low": 79.267,
+        "ci_high": 91.867,
+        "margin": 6.3
+      },
+      "closure_replans": {
+        "n": 30,
+        "mean": 0.8,
+        "ci_low": 0.415,
+        "ci_high": 1.185,
+        "margin": 0.385
+      }
+    },
+    "one-way streets off": {
+      "completed": 30,
+      "cost": {
+        "n": 30,
+        "mean": 356.067,
+        "ci_low": 328.391,
+        "ci_high": 383.742,
+        "margin": 27.676
+      },
+      "steps": {
+        "n": 30,
+        "mean": 97.433,
+        "ci_low": 91.289,
+        "ci_high": 103.577,
+        "margin": 6.144
+      },
+      "closure_replans": {
+        "n": 30,
+        "mean": 1.0,
+        "ci_low": 0.608,
+        "ci_high": 1.392,
+        "margin": 0.392
+      }
+    },
+    "closures off": {
+      "completed": 30,
+      "cost": {
+        "n": 30,
+        "mean": 403.983,
+        "ci_low": 368.826,
+        "ci_high": 439.141,
+        "margin": 35.157
+      },
+      "steps": {
+        "n": 30,
+        "mean": 103.733,
+        "ci_low": 93.722,
+        "ci_high": 113.745,
+        "margin": 10.012
+      },
+      "closure_replans": {
+        "n": 30,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "margin": 0.0
+      }
+    },
+    "heavy closures": {
+      "completed": 30,
+      "cost": {
+        "n": 30,
+        "mean": 445.633,
+        "ci_low": 410.434,
+        "ci_high": 480.832,
+        "margin": 35.199
+      },
+      "steps": {
+        "n": 30,
+        "mean": 121.4,
+        "ci_low": 109.876,
+        "ci_high": 132.924,
+        "margin": 11.524
+      },
+      "closure_replans": {
+        "n": 30,
+        "mean": 4.5,
+        "ci_low": 3.675,
+        "ci_high": 5.325,
+        "margin": 0.825
+      }
+    }
+  },
+  "heavy_closure_settings": {
+    "prob_per_step": 1.0,
+    "max_active": 40,
+    "duration": 40
+  }
+}

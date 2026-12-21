@@ -1,0 +1,201 @@
+{
+  "stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)",
+  "settings": {
+    "fleet_size": 4,
+    "vehicle_capacity": 5,
+    "vehicle_capabilities": [
+      [
+        "standard",
+        "cold_chain"
+      ],
+      [
+        "standard",
+        "cold_chain",
+        "fragile"
+      ],
+      [
+        "standard",
+        "fragile"
+      ],
+      [
+        "standard",
+        "cold_chain",
+        "fragile"
+      ]
+    ],
+    "special_parcel_classes": [
+      "cold_chain",
+      "fragile"
+    ],
+    "parcels_per_day": 48,
+    "stress_test_parcels": 100,
+    "horizon_slots": 12,
+    "time_window_width_slots": 3,
+    "charging_bays": 2,
+    "bn_extra_causes": [
+      "roadworks",
+      "sensor_outage"
+    ],
+    "risk_lambda": 0.53,
+    "disruptions": [
+      {
+        "slot": 3,
+        "type": "road_closure",
+        "target": 0
+      },
+      {
+        "slot": 5,
+        "type": "depot_outage",
+        "target": 2
+      },
+      {
+        "slot": 7,
+        "type": "rival_swarm",
+        "target": 4
+      }
+    ],
+    "slip_probability": 0.29,
+    "adversary": "interceptor",
+    "adversary_search_depth": 4,
+    "slot_length": 400.0,
+    "n_customers": 24,
+    "special_share": 0.35,
+    "rush_hour_slots": [
+      2,
+      3,
+      8,
+      9
+    ],
+    "closure_segment_size": 6,
+    "interception_delay": 20.0,
+    "rival_slowdown": 2.0,
+    "seed": 488715
+  },
+  "customers": [
+    [
+      2,
+      7
+    ],
+    [
+      18,
+      24
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      11,
+      20
+    ],
+    [
+      15,
+      23
+    ],
+    [
+      2,
+      18
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      24
+    ],
+    [
+      21,
+      10
+    ],
+    [
+      15,
+      19
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      5,
+      18
+    ],
+    [
+      0,
+      17
+    ],
+    [
+      15,
+      25
+    ],
+    [
+      12,
+      23
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      16,
+      14
+    ]
+  ],
+  "customers_per_corridor": {
+    "north": 4,
+    "east": 4,
+    "south": 7,
+    "west": 9
+  },
+  "calibration": {
+    "slip_factor_rain": 2.568,
+    "wind_reserve_rain": 0.0897,
+    "n_legs": 200,
+    "slip_probability": 0.29,
+    "slip_factor": 1.9134,
+    "slip_ratio_per_leg": {
+      "n": 200,
+      "mean": 1.921,
+      "ci_low": 1.836,
+      "ci_high": 2.005,
+      "margin": 0.084
+    },
+    "wind_reserve": 0.0504,
+    "wind_ratio_per_leg": {
+      "n": 200,
+      "mean": 1.062,
+      "ci_low": 1.033,
+      "ci_high": 1.09,
+      "margin": 0.028
+    }
+  },
+  "slot_length": 400.0
+}

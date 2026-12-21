@@ -1,0 +1,1127 @@
+{
+  "stamp": "MUHAMMAD TALHA (486689) | Husnain Ishtiaq (486683) | MUHAMMAD Zeeshan Muzaffar (486680)",
+  "settings": {
+    "fleet_size": 4,
+    "vehicle_capacity": 5,
+    "vehicle_capabilities": [
+      [
+        "standard",
+        "cold_chain"
+      ],
+      [
+        "standard",
+        "cold_chain",
+        "fragile"
+      ],
+      [
+        "standard",
+        "fragile"
+      ],
+      [
+        "standard",
+        "cold_chain",
+        "fragile"
+      ]
+    ],
+    "special_parcel_classes": [
+      "cold_chain",
+      "fragile"
+    ],
+    "parcels_per_day": 48,
+    "stress_test_parcels": 100,
+    "horizon_slots": 12,
+    "time_window_width_slots": 3,
+    "charging_bays": 2,
+    "bn_extra_causes": [
+      "roadworks",
+      "sensor_outage"
+    ],
+    "risk_lambda": 0.53,
+    "disruptions": [
+      {
+        "slot": 3,
+        "type": "road_closure",
+        "target": 0
+      },
+      {
+        "slot": 5,
+        "type": "depot_outage",
+        "target": 2
+      },
+      {
+        "slot": 7,
+        "type": "rival_swarm",
+        "target": 4
+      }
+    ],
+    "slip_probability": 0.29,
+    "adversary": "interceptor",
+    "adversary_search_depth": 4,
+    "slot_length": 400.0,
+    "n_customers": 24,
+    "special_share": 0.35,
+    "rush_hour_slots": [
+      2,
+      3,
+      8,
+      9
+    ],
+    "closure_segment_size": 6,
+    "interception_delay": 20.0,
+    "rival_slowdown": 2.0,
+    "seed": 488715
+  },
+  "n_simulator_runs": 3000,
+  "assumed_base_rates": {
+    "Weather": 0.3,
+    "Roadworks": 0.2,
+    "SensorOutage": 0.1
+  },
+  "rush_hour_slots": [
+    2,
+    3,
+    8,
+    9
+  ],
+  "delay_definition": "leg cost > 1.2 x slip_factor x planned cost (or not reached)",
+  "congestion_definition": ">= 2 closures on the route during the leg",
+  "nodes": [
+    "Weather",
+    "RushHour",
+    "Roadworks",
+    "SensorOutage",
+    "Congestion",
+    "Delay"
+  ],
+  "edges": [
+    [
+      "Weather",
+      "Congestion"
+    ],
+    [
+      "RushHour",
+      "Congestion"
+    ],
+    [
+      "Roadworks",
+      "Congestion"
+    ],
+    [
+      "Weather",
+      "Delay"
+    ],
+    [
+      "Congestion",
+      "Delay"
+    ],
+    [
+      "SensorOutage",
+      "Delay"
+    ]
+  ],
+  "cpts": {
+    "Weather": {
+      "parents": [],
+      "states": [
+        "clear",
+        "rain"
+      ],
+      "rows": [
+        {
+          "parents": {},
+          "count": 3000,
+          "counts": [
+            2110,
+            890
+          ],
+          "p": [
+            0.703198,
+            0.296802
+          ]
+        }
+      ]
+    },
+    "RushHour": {
+      "parents": [],
+      "states": [
+        "no",
+        "yes"
+      ],
+      "rows": [
+        {
+          "parents": {},
+          "count": 3000,
+          "counts": [
+            2040,
+            960
+          ],
+          "p": [
+            0.67988,
+            0.32012
+          ]
+        }
+      ]
+    },
+    "Roadworks": {
+      "parents": [],
+      "states": [
+        "no",
+        "yes"
+      ],
+      "rows": [
+        {
+          "parents": {},
+          "count": 3000,
+          "counts": [
+            2403,
+            597
+          ],
+          "p": [
+            0.800799,
+            0.199201
+          ]
+        }
+      ]
+    },
+    "SensorOutage": {
+      "parents": [],
+      "states": [
+        "no",
+        "yes"
+      ],
+      "rows": [
+        {
+          "parents": {},
+          "count": 3000,
+          "counts": [
+            2683,
+            317
+          ],
+          "p": [
+            0.894071,
+            0.105929
+          ]
+        }
+      ]
+    },
+    "Congestion": {
+      "parents": [
+        "Weather",
+        "RushHour",
+        "Roadworks"
+      ],
+      "states": [
+        "low",
+        "high"
+      ],
+      "rows": [
+        {
+          "parents": {
+            "Weather": "clear",
+            "RushHour": "no",
+            "Roadworks": "no"
+          },
+          "count": 1172,
+          "counts": [
+            1163,
+            9
+          ],
+          "p": [
+            0.991482,
+            0.008518
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "clear",
+            "RushHour": "no",
+            "Roadworks": "yes"
+          },
+          "count": 261,
+          "counts": [
+            154,
+            107
+          ],
+          "p": [
+            0.589354,
+            0.410646
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "clear",
+            "RushHour": "yes",
+            "Roadworks": "no"
+          },
+          "count": 530,
+          "counts": [
+            463,
+            67
+          ],
+          "p": [
+            0.87218,
+            0.12782
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "clear",
+            "RushHour": "yes",
+            "Roadworks": "yes"
+          },
+          "count": 147,
+          "counts": [
+            82,
+            65
+          ],
+          "p": [
+            0.557047,
+            0.442953
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "rain",
+            "RushHour": "no",
+            "Roadworks": "no"
+          },
+          "count": 469,
+          "counts": [
+            437,
+            32
+          ],
+          "p": [
+            0.929936,
+            0.070064
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "rain",
+            "RushHour": "no",
+            "Roadworks": "yes"
+          },
+          "count": 138,
+          "counts": [
+            78,
+            60
+          ],
+          "p": [
+            0.564286,
+            0.435714
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "rain",
+            "RushHour": "yes",
+            "Roadworks": "no"
+          },
+          "count": 232,
+          "counts": [
+            168,
+            64
+          ],
+          "p": [
+            0.722222,
+            0.277778
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "rain",
+            "RushHour": "yes",
+            "Roadworks": "yes"
+          },
+          "count": 51,
+          "counts": [
+            20,
+            31
+          ],
+          "p": [
+            0.396226,
+            0.603774
+          ]
+        }
+      ]
+    },
+    "Delay": {
+      "parents": [
+        "Weather",
+        "Congestion",
+        "SensorOutage"
+      ],
+      "states": [
+        "no",
+        "yes"
+      ],
+      "rows": [
+        {
+          "parents": {
+            "Weather": "clear",
+            "Congestion": "low",
+            "SensorOutage": "no"
+          },
+          "count": 1661,
+          "counts": [
+            1197,
+            464
+          ],
+          "p": [
+            0.720385,
+            0.279615
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "clear",
+            "Congestion": "low",
+            "SensorOutage": "yes"
+          },
+          "count": 201,
+          "counts": [
+            145,
+            56
+          ],
+          "p": [
+            0.719212,
+            0.280788
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "clear",
+            "Congestion": "high",
+            "SensorOutage": "no"
+          },
+          "count": 222,
+          "counts": [
+            88,
+            134
+          ],
+          "p": [
+            0.397321,
+            0.602679
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "clear",
+            "Congestion": "high",
+            "SensorOutage": "yes"
+          },
+          "count": 26,
+          "counts": [
+            7,
+            19
+          ],
+          "p": [
+            0.285714,
+            0.714286
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "rain",
+            "Congestion": "low",
+            "SensorOutage": "no"
+          },
+          "count": 628,
+          "counts": [
+            208,
+            420
+          ],
+          "p": [
+            0.331746,
+            0.668254
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "rain",
+            "Congestion": "low",
+            "SensorOutage": "yes"
+          },
+          "count": 75,
+          "counts": [
+            21,
+            54
+          ],
+          "p": [
+            0.285714,
+            0.714286
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "rain",
+            "Congestion": "high",
+            "SensorOutage": "no"
+          },
+          "count": 172,
+          "counts": [
+            17,
+            155
+          ],
+          "p": [
+            0.103448,
+            0.896552
+          ]
+        },
+        {
+          "parents": {
+            "Weather": "rain",
+            "Congestion": "high",
+            "SensorOutage": "yes"
+          },
+          "count": 15,
+          "counts": [
+            2,
+            13
+          ],
+          "p": [
+            0.176471,
+            0.823529
+          ]
+        }
+      ]
+    }
+  },
+  "marginals_in_records": {
+    "rain": 0.2967,
+    "rush": 0.32,
+    "roadworks": 0.199,
+    "sensor_outage": 0.1057,
+    "congestion": 0.145,
+    "delay": 0.4383
+  },
+  "queries": [
+    {
+      "name": "Q1",
+      "target": "Delay",
+      "value": "yes",
+      "evidence": {
+        "Weather": "rain",
+        "RushHour": "yes"
+      },
+      "meaning": "Probability of a delay on a rainy rush-hour leg.",
+      "exact": 0.74705,
+      "sampling": {
+        "1000": {
+          "repeats": 30,
+          "first_estimate": 0.797753,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.74,
+            "ci_low": 0.722,
+            "ci_high": 0.758,
+            "margin": 0.018
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.038,
+            "ci_low": 0.027,
+            "ci_high": 0.049,
+            "margin": 0.011
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 94.367,
+            "ci_low": 91.118,
+            "ci_high": 97.615,
+            "margin": 3.249
+          },
+          "acceptance_rate": 0.0944
+        },
+        "100000": {
+          "repeats": 30,
+          "first_estimate": 0.750557,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.747,
+            "ci_low": 0.745,
+            "ci_high": 0.748,
+            "margin": 0.001
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.003,
+            "ci_low": 0.002,
+            "ci_high": 0.004,
+            "margin": 0.001
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 9524.833,
+            "ci_low": 9494.842,
+            "ci_high": 9554.825,
+            "margin": 29.992
+          },
+          "acceptance_rate": 0.0952
+        }
+      }
+    },
+    {
+      "name": "Q2",
+      "target": "Delay",
+      "value": "yes",
+      "evidence": {
+        "Congestion": "high",
+        "SensorOutage": "yes"
+      },
+      "meaning": "Delay when the road is congested and the van's sensors are down (weather, rush hour and roadworks unknown).",
+      "exact": 0.760016,
+      "sampling": {
+        "1000": {
+          "repeats": 30,
+          "first_estimate": 0.846154,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.778,
+            "ci_low": 0.734,
+            "ci_high": 0.822,
+            "margin": 0.044
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.094,
+            "ci_low": 0.068,
+            "ci_high": 0.121,
+            "margin": 0.027
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 16.133,
+            "ci_low": 14.609,
+            "ci_high": 17.658,
+            "margin": 1.525
+          },
+          "acceptance_rate": 0.0161
+        },
+        "100000": {
+          "repeats": 30,
+          "first_estimate": 0.761264,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.759,
+            "ci_low": 0.754,
+            "ci_high": 0.764,
+            "margin": 0.005
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.012,
+            "ci_low": 0.009,
+            "ci_high": 0.015,
+            "margin": 0.003
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 1549.567,
+            "ci_low": 1535.347,
+            "ci_high": 1563.787,
+            "margin": 14.22
+          },
+          "acceptance_rate": 0.0155
+        }
+      }
+    },
+    {
+      "name": "Q3a",
+      "target": "Roadworks",
+      "value": "yes",
+      "evidence": {
+        "Congestion": "high"
+      },
+      "meaning": "Explaining away, step 1: congestion is high, so roadworks become more likely.",
+      "exact": 0.599382,
+      "sampling": {
+        "1000": {
+          "repeats": 30,
+          "first_estimate": 0.576642,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.604,
+            "ci_low": 0.589,
+            "ci_high": 0.619,
+            "margin": 0.015
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.032,
+            "ci_low": 0.023,
+            "ci_high": 0.04,
+            "margin": 0.009
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 147.4,
+            "ci_low": 142.676,
+            "ci_high": 152.124,
+            "margin": 4.724
+          },
+          "acceptance_rate": 0.1474
+        },
+        "100000": {
+          "repeats": 30,
+          "first_estimate": 0.597993,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.599,
+            "ci_low": 0.597,
+            "ci_high": 0.6,
+            "margin": 0.001
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.003,
+            "ci_low": 0.002,
+            "ci_high": 0.004,
+            "margin": 0.001
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 14680.133,
+            "ci_low": 14638.917,
+            "ci_high": 14721.35,
+            "margin": 41.217
+          },
+          "acceptance_rate": 0.1468
+        }
+      }
+    },
+    {
+      "name": "Q3b",
+      "target": "Roadworks",
+      "value": "yes",
+      "evidence": {
+        "Congestion": "high",
+        "RushHour": "yes"
+      },
+      "meaning": "Explaining away, step 2: it is also rush hour, which already explains the congestion, so roadworks become less likely again.",
+      "exact": 0.414622,
+      "sampling": {
+        "1000": {
+          "repeats": 30,
+          "first_estimate": 0.415584,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.413,
+            "ci_low": 0.39,
+            "ci_high": 0.437,
+            "margin": 0.023
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.047,
+            "ci_low": 0.031,
+            "ci_high": 0.062,
+            "margin": 0.015
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 73.567,
+            "ci_low": 70.432,
+            "ci_high": 76.701,
+            "margin": 3.134
+          },
+          "acceptance_rate": 0.0736
+        },
+        "100000": {
+          "repeats": 30,
+          "first_estimate": 0.415062,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.415,
+            "ci_low": 0.413,
+            "ci_high": 0.417,
+            "margin": 0.002
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.005,
+            "ci_low": 0.003,
+            "ci_high": 0.006,
+            "margin": 0.001
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 7559.033,
+            "ci_low": 7533.712,
+            "ci_high": 7584.355,
+            "margin": 25.321
+          },
+          "acceptance_rate": 0.0756
+        }
+      }
+    },
+    {
+      "name": "Q4",
+      "target": "Roadworks",
+      "value": "yes",
+      "evidence": {
+        "Delay": "yes"
+      },
+      "meaning": "Diagnosis: a leg was late; how likely were roadworks on it?",
+      "exact": 0.239492,
+      "sampling": {
+        "1000": {
+          "repeats": 30,
+          "first_estimate": 0.241458,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.238,
+            "ci_low": 0.23,
+            "ci_high": 0.245,
+            "margin": 0.007
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.015,
+            "ci_low": 0.01,
+            "ci_high": 0.02,
+            "margin": 0.005
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 438.567,
+            "ci_low": 434.062,
+            "ci_high": 443.072,
+            "margin": 4.505
+          },
+          "acceptance_rate": 0.4386
+        },
+        "100000": {
+          "repeats": 30,
+          "first_estimate": 0.241976,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.239,
+            "ci_low": 0.238,
+            "ci_high": 0.24,
+            "margin": 0.001
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.002,
+            "ci_low": 0.001,
+            "ci_high": 0.002,
+            "margin": 0.001
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 43889.167,
+            "ci_low": 43837.258,
+            "ci_high": 43941.076,
+            "margin": 51.909
+          },
+          "acceptance_rate": 0.4389
+        }
+      }
+    },
+    {
+      "name": "Q5",
+      "target": "Delay",
+      "value": "yes",
+      "evidence": {
+        "Roadworks": "yes",
+        "RushHour": "no",
+        "Weather": "clear"
+      },
+      "meaning": "Risk-aware routing input: roadworks announced on a clear, quiet leg.",
+      "exact": 0.417208,
+      "sampling": {
+        "1000": {
+          "repeats": 30,
+          "first_estimate": 0.460784,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.415,
+            "ci_low": 0.4,
+            "ci_high": 0.431,
+            "margin": 0.015
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.034,
+            "ci_low": 0.026,
+            "ci_high": 0.043,
+            "margin": 0.008
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 96.867,
+            "ci_low": 93.445,
+            "ci_high": 100.289,
+            "margin": 3.422
+          },
+          "acceptance_rate": 0.0969
+        },
+        "100000": {
+          "repeats": 30,
+          "first_estimate": 0.419949,
+          "mean_estimate": {
+            "n": 30,
+            "mean": 0.416,
+            "ci_low": 0.414,
+            "ci_high": 0.418,
+            "margin": 0.002
+          },
+          "abs_error": {
+            "n": 30,
+            "mean": 0.004,
+            "ci_low": 0.003,
+            "ci_high": 0.005,
+            "margin": 0.001
+          },
+          "accepted_samples": {
+            "n": 30,
+            "mean": 9521.867,
+            "ci_low": 9488.109,
+            "ci_high": 9555.624,
+            "margin": 33.757
+          },
+          "acceptance_rate": 0.0952
+        }
+      }
+    }
+  ],
+  "explaining_away": {
+    "P(Roadworks|Congestion=high)": 0.599382,
+    "P(Roadworks|Congestion=high,RushHour=yes)": 0.414622,
+    "drop": 0.18476,
+    "observed": true
+  },
+  "risk_lambda": 0.53,
+  "route_change_example": {
+    "corridor": "north",
+    "corridor_index": 0,
+    "start": [
+      11,
+      19
+    ],
+    "goal": [
+      2,
+      7
+    ],
+    "corridor_risk": {
+      "0": 0.41720799798067815,
+      "1": 0.2825907588230183,
+      "2": 0.2825907588230183,
+      "3": 0.2825907588230183
+    },
+    "plain_route": [
+      [
+        11,
+        19
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        9,
+        19
+      ],
+      [
+        8,
+        19
+      ],
+      [
+        7,
+        19
+      ],
+      [
+        6,
+        19
+      ],
+      [
+        5,
+        19
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        3,
+        18
+      ],
+      [
+        2,
+        18
+      ],
+      [
+        2,
+        17
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        2,
+        14
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        7
+      ]
+    ],
+    "risk_route": [
+      [
+        11,
+        19
+      ],
+      [
+        11,
+        18
+      ],
+      [
+        11,
+        17
+      ],
+      [
+        10,
+        17
+      ],
+      [
+        9,
+        17
+      ],
+      [
+        8,
+        17
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        7
+      ]
+    ],
+    "plain_route_plain_cost": 68.88,
+    "risk_route_plain_cost": 70.8,
+    "plain_route_risk_cost": 83.48,
+    "risk_route_risk_cost": 82.81,
+    "cells_in_risky_corridor": [
+      18,
+      7
+    ],
+    "risky_cells_avoided": 11
+  },
+  "route_change_evaluation": {
+    "n": 200,
+    "plain": {
+      "n": 200,
+      "mean": 201.98,
+      "ci_low": 193.302,
+      "ci_high": 210.658,
+      "margin": 8.678
+    },
+    "risk_aware": {
+      "n": 200,
+      "mean": 204.377,
+      "ci_low": 196.098,
+      "ci_high": 212.657,
+      "margin": 8.28
+    },
+    "plain_minus_risk_aware": {
+      "n": 200,
+      "mean": -2.397,
+      "ci_low": -6.986,
+      "ci_high": 2.191,
+      "margin": 4.588
+    }
+  }
+}
